@@ -1,0 +1,39 @@
+name: Overeni periodickych poklesu
+
+on:
+  workflow_dispatch:
+    inputs:
+      tic:
+        description: "Cisla TIC oddelena mezerou"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  over:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    concurrency:
+      group: ukladani
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt scipy
+      - name: Overeni
+        run: python overeni_period.py ${{ inputs.tic }}
+      - name: Ulozeni
+        if: always()
+        run: |
+          git config user.name "hledac-planet"
+          git config user.email "actions@github.com"
+          mkdir -p /tmp/nove && cp -r vysledky_ffi/overeni /tmp/nove/ 2>/dev/null || true
+          git fetch -q origin main && git reset -q --hard origin/main
+          mkdir -p vysledky_ffi/overeni && cp -r /tmp/nove/overeni/* vysledky_ffi/overeni/ 2>/dev/null || true
+          git add vysledky_ffi/overeni
+          git commit -m "Overeni periodickych poklesu" || echo "nic"
+          git push
