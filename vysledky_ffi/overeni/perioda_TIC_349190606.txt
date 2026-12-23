@@ -1,0 +1,17 @@
+=== TIC 349190606 ===
+Hvezda: {'Tmag': '11.4298', 'Teff': '6437.07', 'rad': '1.7726', 'mass': '1.3', 'd': '523.521', 'contratio': '0.0572556369'}
+SIMBAD chyba Unable to access the capabilities endpoint at:
+- https://simbad.cds.unistra.fr/simbad/sim-tap/capabilities: 404 Not Found
+- https://simbad.cds.unistra.fr/simbad/capabilities: 404 Not Found
+
+This could mean:
+1. The service URL is incorrect
+2. The service is temporarily unavailable
+3. The service doesn't support this protocol
+4. If a 503 was encountered, retry after the suggested delay.
+
+Perioda 9.52587 d, delka 2.88 h, hloubka 1.186 %, sila 314.3
+Liche: 1.183 +- 0.005 %, sude: 1.189 +- 0.005 %  -> rozdil 0.8 sigma
+V pulce obehu: 0.057 +- 0.004 %  (14.7 sigma)
+Odhad velikosti: 21.1 x Zeme (1.88 x Jupiter), hvezda 1.77 Rslunce
+Tvar: kraje maji 70 % hloubky stredu (planeta U ~ 80-100 %, V-tvar dvojhvezdy ~ 30-60 %)
