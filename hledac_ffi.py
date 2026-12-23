@@ -100,7 +100,11 @@ def vyrovnej(t, f):
             rozptyl[b] = 1.4826 * np.median(np.abs(dif - np.median(dif))) / np.sqrt(2)
     typicky = np.nanmedian(rozptyl)
     spatne = (rozptyl > 2.0 * typicky) | np.isnan(rozptyl)
-    ok &= ~spatne[biny]
+    # zahodit i pul dne pred a po spatnem useku (nabehy a dobehy)
+    spatne_roz = spatne.copy()
+    spatne_roz[1:] |= spatne[:-1]
+    spatne_roz[:-1] |= spatne[1:]
+    ok &= ~spatne_roz[biny]
     return ok, ploche, trend
 
 
@@ -136,9 +140,10 @@ def hledej_udalosti(t, f, s):
         ocekavano = d / np.array([kad_sektoru[k] for k in sek_stredu])
         dost = n >= np.maximum(4, 0.7 * ocekavano)
         # data musi byt i kolem prechodu (ne na kraji mezery)
-        pred = np.searchsorted(t, stredy - 1.5 * d)
-        po = np.searchsorted(t, stredy + 1.5 * d)
-        dost &= (a - pred >= 0.5 * ocekavano * 1.0) & (po - b >= 0.5 * ocekavano * 1.0)
+        okraj = np.maximum(d, 0.25)
+        pred = np.searchsorted(t, stredy - d / 2 - okraj)
+        po = np.searchsorted(t, stredy + d / 2 + okraj)
+        dost &= (a - pred >= 0.7 * okraj / d * ocekavano) & (po - b >= 0.7 * okraj / d * ocekavano)
         prumer = np.full(stredy.size, np.nan)
         prumer[dost] = (csum[b[dost]] - csum[a[dost]]) / n[dost]
         hloubka = -prumer
