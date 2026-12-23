@@ -81,7 +81,7 @@ def priprav(lcs):
     return t, f, s
 
 
-def vyrovnej(t, f):
+def vyrovnej(t, f, s):
     from wotan import flatten
     ploche, trend = flatten(t, f, method="biweight", window_length=2.5, edge_cutoff=0.5,
                             break_tolerance=0.4, return_trend=True)
@@ -98,7 +98,11 @@ def vyrovnej(t, f):
             # rozptyl ze sousednich bodu: pomaly pokles (prechod) ho nezvetsi, rychly sum ano
             dif = np.diff(ploche[m])
             rozptyl[b] = 1.4826 * np.median(np.abs(dif - np.median(dif))) / np.sqrt(2)
-    typicky = np.nanmedian(rozptyl)
+    # "normalni" rozptyl zvlast pro kazdy sektor (ruzne kadence = ruzny sum na bod)
+    typicky = np.full(rozptyl.size, np.nan)
+    for sek in np.unique(s):
+        b_sek = np.unique(biny[s == sek])
+        typicky[b_sek] = np.nanmedian(rozptyl[b_sek])
     spatne = (rozptyl > 2.0 * typicky) | np.isnan(rozptyl)
     # zahodit i pul dne pred a po spatnem useku (nabehy a dobehy)
     spatne_roz = spatne.copy()
@@ -154,12 +158,21 @@ def hledej_udalosti(t, f, s):
             udalosti.append(dict(cas=float(stredy[i]), delka_h=D, hloubka=float(hloubka[i]),
                                  snr=float(snr[i]), sektor=int(sek_stredu[i]),
                                  bodu=int(n[i])))
-    # sloucit prekryvajici se (vybrat nejsilnejsi delku/polohu)
+    # sloucit prekryvajici se: ze skupiny skoro stejne silnych vybrat tu nejhlubsi
+    # (okno, ktere prechod pokryva presne, ne prilis dlouhe okno)
     udalosti.sort(key=lambda u: -u["snr"])
+    pouzite = np.zeros(len(udalosti), bool)
+    casy_u = np.array([u["cas"] for u in udalosti])
+    delky_u = np.array([u["delka_h"] for u in udalosti]) / 24
     vybrane = []
-    for u in udalosti:
-        if all(abs(u["cas"] - v["cas"]) > max(u["delka_h"], v["delka_h"]) / 24 for v in vybrane):
-            vybrane.append(u)
+    for i, u in enumerate(udalosti):
+        if pouzite[i]:
+            continue
+        skupina = np.where(~pouzite & (np.abs(casy_u - u["cas"]) < np.maximum(delky_u, delky_u[i])))[0]
+        silne = [j for j in skupina if udalosti[j]["snr"] >= 0.85 * u["snr"]]
+        nej = max(silne, key=lambda j: udalosti[j]["hloubka"])
+        vybrane.append(udalosti[nej])
+        pouzite[skupina] = True
     return vybrane[:40]
 
 
@@ -262,9 +275,9 @@ def zpracuj(tic, vlozit=False, rng=None, demo_data=None):
         t, f, s = priprav(lcs)
     umely = None
     if vlozit:
-        ok0, _, _ = vyrovnej(t, f)
+        ok0, _, _ = vyrovnej(t, f, s)
         f, umely = vloz_umely(t[ok0], f, rng, t)
-    ok, ploche, trend = vyrovnej(t, f)
+    ok, ploche, trend = vyrovnej(t, f, s)
     udalosti = hledej_udalosti(t[ok], ploche[ok], s[ok])
     for u in udalosti:
         u["problem"] = zkontroluj(u, t[ok], ploche[ok])
