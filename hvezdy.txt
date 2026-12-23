@@ -1,0 +1,3 @@
+# Seznam hvezd k prozkoumani. Jedna hvezda na radek, za # muze byt poznamka.
+# Kdyz se tento soubor zmeni a nahraje na GitHub, hledani se spusti samo.
+WASP-126   # znama planeta, perioda 3.29 dne - test, ze skript funguje naostro

@@ -1,0 +1,43 @@
+name: Hledani planet
+
+on:
+  push:
+    paths:
+      - "hvezdy.txt"
+      - "hledac_planet.py"
+      - ".github/workflows/hledani.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hledani
+  cancel-in-progress: false
+
+jobs:
+  hledej:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalace knihoven
+        run: pip install lightkurve matplotlib numpy astropy
+
+      - name: Hledani planet
+        run: PYTHONWARNINGS=ignore python hledac_planet.py --seznam hvezdy.txt
+
+      - name: Ulozeni vysledku do repozitare
+        run: |
+          git config user.name "hledac-planet"
+          git config user.email "actions@github.com"
+          git add vysledky
+          git commit -m "Vysledky hledani $(date -u +%Y-%m-%d_%H:%M)" || echo "Zadne nove vysledky"
+          git pull --rebase
+          git push
