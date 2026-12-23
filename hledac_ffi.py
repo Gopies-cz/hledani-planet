@@ -298,11 +298,13 @@ if __name__ == "__main__":
     p.add_argument("--dil", type=int, default=0)
     p.add_argument("--dilu", type=int, default=1)
     p.add_argument("--vlozit", action="store_true")
+    p.add_argument("--hloubka", type=float, default=UMELY["hloubka"])
     p.add_argument("--demo", action="store_true")
     a = p.parse_args()
     os.makedirs(SLOZKA, exist_ok=True)
     os.makedirs(os.path.join(SLOZKA, "json"), exist_ok=True)
     rng = np.random.default_rng(42)
+    UMELY["hloubka"] = a.hloubka
     if a.demo:
         r = zpracuj("DEMO", demo_data=demo())
         for u in r["udalosti"][:5]:

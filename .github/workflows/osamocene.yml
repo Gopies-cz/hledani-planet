@@ -10,6 +10,9 @@ on:
         description: "Vlozit do dat umely prechod (kontrola citlivosti)"
         type: boolean
         default: false
+      hloubka:
+        description: "Hloubka umeleho prechodu (0.01 = 1 %)"
+        default: "0.004"
       oblast:
         description: "RA DEC polomer (prazdne = severni oblast staleho pozorovani)"
         default: ""
@@ -55,7 +58,7 @@ jobs:
         with:
           name: seznam
       - name: Hledani
-        run: python hledac_ffi.py --seznam hvezdy_ffi.txt --dil ${{ matrix.dil }} --dilu 8 ${{ inputs.vlozit && '--vlozit' || '' }}
+        run: python hledac_ffi.py --seznam hvezdy_ffi.txt --dil ${{ matrix.dil }} --dilu 8 ${{ inputs.vlozit && '--vlozit' || '' }} --hloubka ${{ inputs.hloubka }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
