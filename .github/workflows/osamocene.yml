@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dil: [0, 1, 2, 3, 4, 5, 6, 7]
+        dil: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -58,7 +58,7 @@ jobs:
         with:
           name: seznam
       - name: Hledani
-        run: python hledac_ffi.py --seznam hvezdy_ffi.txt --dil ${{ matrix.dil }} --dilu 8 ${{ inputs.vlozit && '--vlozit' || '' }} --hloubka ${{ inputs.hloubka }}
+        run: python hledac_ffi.py --seznam hvezdy_ffi.txt --dil ${{ matrix.dil }} --dilu 16 ${{ inputs.vlozit && '--vlozit' || '' }} --hloubka ${{ inputs.hloubka }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

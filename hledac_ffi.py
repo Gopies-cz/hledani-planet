@@ -14,8 +14,12 @@ Pouziti:
 import argparse
 import json
 import os
+import signal
+import socket
 import time
 import warnings
+
+socket.setdefaulttimeout(60)            # zadne spojeni nesmi viset dele nez minutu
 
 import numpy as np
 import matplotlib
@@ -84,7 +88,7 @@ def priprav(lcs):
 def vyrovnej(t, f, s):
     from wotan import flatten
     ploche, trend = flatten(t, f, method="biweight", window_length=2.5, edge_cutoff=0.5,
-                            break_tolerance=0.4, return_trend=True)
+                            break_tolerance=0.2, return_trend=True)
     ok = np.isfinite(ploche)
     # odstrani jednotlive body nahoru (kosmicke paprsky apod.)
     mad = 1.4826 * np.nanmedian(np.abs(ploche[ok] - np.nanmedian(ploche[ok])))
@@ -182,6 +186,13 @@ def zkontroluj(u, t, f):
     v = np.abs(t - u["cas"]) < d / 2
     if v.sum() < 4:
         return "malo bodu"
+    mezery = np.where(np.diff(t) > 0.15)[0]
+    konce_mezer, zacatky_mezer = t[mezery + 1], t[mezery]
+    zacatek, konec = u["cas"] - d / 2, u["cas"] + d / 2
+    if np.any((zacatek - konce_mezer >= -d) & (zacatek - konce_mezer < 0.6)):
+        return "hned po mezere v datech (nabeh dalekohledu)"
+    if np.any((zacatky_mezer - konec >= -d) & (zacatky_mezer - konec < 0.3)):
+        return "tesne pred mezerou v datech"
     # sum v okoli +-2.5 dne na stejne casove skale
     okoli = (np.abs(t - u["cas"]) < 2.5) & ~(np.abs(t - u["cas"]) < d)
     if okoli.sum() > 20:
@@ -338,12 +349,23 @@ if __name__ == "__main__":
                   if r.split("#")[0].strip()]
     moje = hvezdy[a.dil::a.dilu]
     print(f"Dil {a.dil}/{a.dilu}: {len(moje)} hvezd")
+    def limit(*_):
+        raise TimeoutError("hvezda trvala dele nez 12 minut")
+    signal.signal(signal.SIGALRM, limit)
+    try:
+        from astropy.utils.data import conf
+        conf.remote_timeout = 60
+    except Exception:
+        pass
     for tic in moje:
         start = time.time()
+        signal.alarm(720)
         try:
             r = zpracuj(tic, a.vlozit, rng)
         except Exception as e:
             r = dict(tic=tic, chyba=f"{type(e).__name__}: {e}"[:200])
+        finally:
+            signal.alarm(0)
         silne = [u for u in r.get("udalosti", []) if u["snr"] >= PRAH_KANDIDAT]
         print(f"  TIC {tic}: {r.get('sektoru','-')} sektoru, {len(silne)} silnych udalosti "
               f"{r.get('chyba','')} {'umely: SNR %.1f %s' % (r.get('umely_snr', 0), 'NALEZEN' if r.get('umely_nalezen') else 'nenalezen') if 'umely_cas' in r else ''} "
