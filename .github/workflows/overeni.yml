@@ -35,9 +35,9 @@ jobs:
         run: |
           git config user.name "hledac-planet"
           git config user.email "actions@github.com"
-          mkdir -p /tmp/nove && cp vysledky/overeni_* /tmp/nove/ 2>/dev/null || true
+          mkdir -p /tmp/nove && cp -r vysledky/overeni_* vysledky/dv /tmp/nove/ 2>/dev/null || true
           git fetch -q origin main && git reset -q --hard origin/main
-          cp /tmp/nove/* vysledky/ 2>/dev/null || true
+          cp -r /tmp/nove/* vysledky/ 2>/dev/null || true
           git add vysledky
           git commit -m "Overeni TIC ${{ inputs.tic }}" || echo "nic"
           git push

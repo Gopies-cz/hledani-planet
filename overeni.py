@@ -43,6 +43,9 @@ pis("--- ExoFOP ---")
 ra = dec = tmag = rad_hv = None
 try:
     d = json.loads(stahni(f"https://exofop.ipac.caltech.edu/tess/target.php?id={tic}&json"))
+    pis("Klice:", list(d.keys()))
+    for k, val in d.items():
+        pis(f"  {k}:", json.dumps(val, ensure_ascii=False)[:600])
     zakl = d.get("basic_info", {})
     pis("Jmena:", zakl.get("aliases") or d.get("aliases"))
     pis("RA/Dec:", zakl.get("ra"), zakl.get("dec"))
@@ -60,6 +63,13 @@ try:
     pis("Sektory:", d.get("sectors") or zakl.get("sectors"))
 except Exception as e:
     pis("ExoFOP chyba:", e)
+if ra is None:
+    import lightkurve as lk
+    m = lk.search_lightcurve(f"TIC {tic}", mission="TESS", author="SPOC", exptime=120)[0].download().meta
+    ra, dec, tmag = m.get("RA_OBJ"), m.get("DEC_OBJ"), m.get("TESSMAG")
+    rad_hv = m.get("RADIUS")
+    pis("Z hlavicky dat: RA", ra, "Dec", dec, "Tmag", tmag, "Teff", m.get("TEFF"), "polomer", rad_hv,
+        "kontaminace (CROWDSAP)", m.get("CROWDSAP"))
 
 # 2) DV reporty od NASA (= automaticka detekce TCE)
 pis("\n--- Automaticka detekce NASA (SPOC DV) ---")
@@ -69,6 +79,27 @@ try:
     prod = Observations.get_product_list(obs)
     dv = prod[np.isin(prod["productSubGroupDescription"], ["DVR", "DVS", "DVM", "DVT"])]
     pis("Pocet DV produktu:", len(dv))
+    # stahneme jednostrankove souhrny (DVS) a XML s vysledky testu
+    chci = dv[np.isin(dv["productSubGroupDescription"], ["DVS", "DVR"])]
+    chci = chci[[str(x).endswith((".pdf", ".xml")) and ("dvs" in str(x) or str(x).endswith("dvr.xml"))
+                 for x in chci["productFilename"]]]
+    st = Observations.download_products(chci, download_dir="/tmp/dv", mrp_only=False)
+    import shutil, os, re
+    os.makedirs("vysledky/dv", exist_ok=True)
+    for cesta in st["Local Path"]:
+        cesta = str(cesta)
+        if cesta.endswith(".pdf"):
+            shutil.copy(cesta, "vysledky/dv/" + os.path.basename(cesta))
+        if cesta.endswith(".xml"):
+            x = open(cesta, encoding="utf-8", errors="replace").read()
+            pis("  XML", os.path.basename(cesta))
+            for tag in ["orbitalPeriodInDays", "transitDepthPpm", "planetRadiusEarthRadii",
+                        "oddEvenDepthComparisonStatistic", "weakSecondaryStatistic",
+                        "maxMesForPlanet", "modelChiSquare", "planetNumber",
+                        "centroidTests", "ghostDiagnosticResults", "bootstrap"]:
+                for m in re.finditer(r"<[^>]*" + tag + r"[^>]*>", x):
+                    pis("     ", m.group(0)[:300])
+                    break
     for r in dv[:10]:
         pis("  ", r["productFilename"])
 except Exception as e:
