@@ -1,14 +1,4 @@
-# Druhe kolo: hvezdy ze sektoru 5 bez kandidata, u kterych prvni hledani nasl signal nad 10
-TIC 150249384   # perioda 0.82 d, sila 73
-TIC 213041839   # perioda 9.90 d, sila 50
-TIC 442954342   # perioda 12.81 d, sila 41
-TIC 300939255   # perioda 13.84 d, sila 27
-TIC 245949151   # perioda 14.18 d, sila 25
-TIC 308398795   # perioda 14.73 d, sila 21
-TIC 149349037   # perioda 2.40 d, sila 19
-TIC 293223295   # perioda 14.00 d, sila 18
-TIC 259699724   # perioda 14.40 d, sila 18
-TIC 349677041   # perioda 14.30 d, sila 14
-TIC 349643957   # perioda 13.56 d, sila 13
-TIC 237937588   # perioda 14.01 d, sila 13
-TIC 37992882    # perioda 12.73 d, sila 11
+# Kontrola vylepseneho skriptu: znama planeta + dva falesne poplachy z prvniho kola
+WASP-126        # znama planeta -> ma vyjit KANDIDAT
+TIC 150249384   # promenna hvezda -> ma byt vyrazena
+TIC 349677041   # okraje useku dat -> ma byt vyrazena

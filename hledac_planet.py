@@ -31,7 +31,19 @@ def stahni_data(nazev):
     print(f"  {nazev}: {len(vysledky)} sektoru k dispozici, beru {min(len(vysledky), MAX_SEKTORU)}")
     lc = vysledky[:MAX_SEKTORU].download_all(quality_bitmask="default").stitch()
     lc = lc.remove_nans().remove_outliers(sigma_upper=4, sigma_lower=20)
+    lc = orizni_okraje(lc)
     return lc, len(vysledky)
+
+
+def orizni_okraje(lc, mezera=0.5, orez=0.5):
+    """Na okrajich useku dat (pred a po vypadku) byva jas zkresleny -> zahodime 0.5 dne."""
+    t = np.asarray(lc.time.value, float)
+    zacatky = np.r_[t[0], t[1:][np.diff(t) > mezera]]
+    konce = np.r_[t[:-1][np.diff(t) > mezera], t[-1]]
+    ok = np.ones(t.size, bool)
+    for z, k in zip(zacatky, konce):
+        ok &= ~(((t >= z) & (t < z + orez)) | ((t > k - orez) & (t <= k)))
+    return lc[ok]
 
 
 def vyrovnej(lc, maska=None):
@@ -55,15 +67,18 @@ def simulovana_hvezda(seed=1):
 def hledej(t, f, min_p=0.5, max_p=15):
     sum_odhad = 1.4826 * np.median(np.abs(f - np.median(f)))
     bls = BoxLeastSquares(t, f, dy=np.full(t.size, sum_odhad))
-    max_p = min(max_p, (t.max() - t.min()) / 2)      # aspon 2 prechody
+    max_p = min(max_p, (t.max() - t.min()) / 3)      # aspon 3 prechody
     periody = np.exp(np.linspace(np.log(min_p), np.log(max_p), 20000))
-    vysl = bls.power(periody, [0.04, 0.08, 0.12, 0.2], objective="snr")
+    vysl = bls.power(periody, [0.04, 0.06, 0.08, 0.11, 0.15], objective="snr")
     i = int(np.argmax(vysl.power))
     best = dict(perioda=vysl.period[i], t0=vysl.transit_time[i],
                 delka=vysl.duration[i], hloubka=vysl.depth[i], snr=vysl.power[i])
     # kontrola: sude a liche prechody by u planety mely byt stejne hluboke
     st = bls.compute_stats(best["perioda"], best["delka"], best["t0"])
     best["hloubka_liche"], best["hloubka_sude"] = st["depth_odd"][0], st["depth_even"][0]
+    rozdil = abs(st["depth_odd"][0] - st["depth_even"][0])
+    best["liche_sude_sigma"] = rozdil / np.hypot(st["depth_odd"][1], st["depth_even"][1])
+    best["v_pulce_sigma"] = st["depth_phased"][0] / st["depth_phased"][1]
     # u dvojhvezdy byva i druhy pokles v pulce obehu; u planety skoro nic
     best["hloubka_v_pulce"] = st["depth_phased"][0]
     best["pocet_prechodu"] = int(np.sum(st["per_transit_count"] > 0))
@@ -110,6 +125,18 @@ def zpracuj(nazev, demo=False):
                                        duration=b["delka"] * 2)
         t, f = vyrovnej(lc, maska)
         vysl, b = hledej(t, f)
+    duvody = []
+    if b["snr"] < 12:
+        duvody.append("slaby signal")
+    if b["pocet_prechodu"] < 3:
+        duvody.append("malo prechodu")
+    if b["liche_sude_sigma"] > 3:
+        duvody.append("liche a sude prechody se lisi (dvojhvezda?)")
+    if b["v_pulce_sigma"] > 3:
+        duvody.append("druhy pokles v pulce obehu (dvojhvezda?)")
+    if b["v_pulce_sigma"] < -5:
+        duvody.append("hvezda v pulce obehu zjasni (promenna hvezda?)")
+    b["hodnoceni"] = "KANDIDAT - prohlednout graf" if not duvody else "; ".join(duvody)
     jmeno = nazev.replace(" ", "_").replace("/", "_")
     nakresli(t, f, vysl, b, nazev, os.path.join(SLOZKA, jmeno + ".png"))
     print(f"  -> perioda {b['perioda']:.4f} d, hloubka {b['hloubka']*100:.3f} %, "
@@ -121,6 +148,7 @@ def zpracuj(nazev, demo=False):
                 hloubka_sude=round(b["hloubka_sude"] * 100, 4),
                 hloubka_v_pulce=round(b["hloubka_v_pulce"] * 100, 4),
                 pocet_prechodu=b["pocet_prechodu"],
+                hodnoceni=b["hodnoceni"],
                 sektoru_celkem=sektoru, chyba="")
 
 
@@ -149,7 +177,7 @@ if __name__ == "__main__":
 
     tabulka = os.path.join(SLOZKA, "kandidati.csv")
     pole = ["hvezda", "perioda_dny", "hloubka_procent", "delka_hodin", "sila_signalu",
-            "hloubka_liche", "hloubka_sude", "hloubka_v_pulce", "pocet_prechodu",
+            "hloubka_liche", "hloubka_sude", "hloubka_v_pulce", "pocet_prechodu", "hodnoceni",
             "sektoru_celkem", "chyba"]
     stare = {}
     if os.path.exists(tabulka):
