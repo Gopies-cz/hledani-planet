@@ -23,9 +23,6 @@ jobs:
   over:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    concurrency:
-      group: ukladani
-      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,4 +42,4 @@ jobs:
           mkdir -p vysledky_ffi && cp -r /tmp/nove/overeni vysledky_ffi/ 2>/dev/null || true
           git add vysledky_ffi/overeni
           git commit -m "Overeni TIC ${{ inputs.tic }}" || echo "nic"
-          git push
+          for i in 1 2 3 4 5; do git push && break; sleep 10; git pull --rebase -q || true; done

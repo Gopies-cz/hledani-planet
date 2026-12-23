@@ -75,9 +75,15 @@ for tic in sys.argv[1:]:
     t, f, s = h.priprav(lcs)
     ok, ploche, _ = h.vyrovnej(t, f, s)
     t, f = t[ok], ploche[ok]
+    # zhustit na 20min prumery (rychlejsi hledani, stejna informace pro prechody 2+ h)
+    b = np.floor(t / (20 / 1440)).astype(np.int64)
+    _, inv, n = np.unique(b, return_inverse=True, return_counts=True)
+    t = np.bincount(inv, weights=t) / n
+    f = np.bincount(inv, weights=f) / n
+    pis(f"Bodu po zhusteni: {t.size}")
     sig = 1.4826 * np.median(np.abs(f - np.median(f)))
     bls = BoxLeastSquares(t, f, dy=np.full(t.size, sig))
-    periody = np.exp(np.linspace(np.log(0.5), np.log(30), 60000))
+    periody = np.exp(np.linspace(np.log(0.5), np.log(20), 25000))
     v = bls.power(periody, [0.05, 0.08, 0.12, 0.18, 0.25], objective="snr")
     i = int(np.argmax(v.power))
     P, t0, D = float(v.period[i]), float(v.transit_time[i]), float(v.duration[i])
