@@ -64,6 +64,9 @@ def hledej(t, f, min_p=0.5, max_p=15):
     # kontrola: sude a liche prechody by u planety mely byt stejne hluboke
     st = bls.compute_stats(best["perioda"], best["delka"], best["t0"])
     best["hloubka_liche"], best["hloubka_sude"] = st["depth_odd"][0], st["depth_even"][0]
+    # u dvojhvezdy byva i druhy pokles v pulce obehu; u planety skoro nic
+    best["hloubka_v_pulce"] = st["depth_phased"][0]
+    best["pocet_prechodu"] = int(np.sum(st["per_transit_count"] > 0))
     return vysl, best
 
 
@@ -116,6 +119,8 @@ def zpracuj(nazev, demo=False):
                 delka_hodin=round(b["delka"] * 24, 2), sila_signalu=round(b["snr"], 1),
                 hloubka_liche=round(b["hloubka_liche"] * 100, 4),
                 hloubka_sude=round(b["hloubka_sude"] * 100, 4),
+                hloubka_v_pulce=round(b["hloubka_v_pulce"] * 100, 4),
+                pocet_prechodu=b["pocet_prechodu"],
                 sektoru_celkem=sektoru, chyba="")
 
 
@@ -144,7 +149,8 @@ if __name__ == "__main__":
 
     tabulka = os.path.join(SLOZKA, "kandidati.csv")
     pole = ["hvezda", "perioda_dny", "hloubka_procent", "delka_hodin", "sila_signalu",
-            "hloubka_liche", "hloubka_sude", "sektoru_celkem", "chyba"]
+            "hloubka_liche", "hloubka_sude", "hloubka_v_pulce", "pocet_prechodu",
+            "sektoru_celkem", "chyba"]
     stare = {}
     if os.path.exists(tabulka):
         with open(tabulka, encoding="utf-8") as s:

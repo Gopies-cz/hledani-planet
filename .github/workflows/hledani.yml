@@ -48,7 +48,11 @@ jobs:
         run: |
           git config user.name "hledac-planet"
           git config user.email "actions@github.com"
+          mkdir -p /tmp/nove && cp -r vysledky hvezdy.txt /tmp/nove/
+          git fetch -q origin main && git reset -q --hard origin/main
+          cp /tmp/nove/vysledky/*.png vysledky/ 2>/dev/null || true
+          cp /tmp/nove/hvezdy.txt hvezdy.txt
+          python sloucit_vysledky.py /tmp/nove/vysledky/kandidati.csv vysledky/kandidati.csv
           git add vysledky hvezdy.txt
           git commit -m "Vysledky hledani $(date -u +%Y-%m-%d_%H:%M)" || echo "Zadne nove vysledky"
-          git pull --rebase
           git push
