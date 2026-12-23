@@ -1,0 +1,149 @@
+tic,cas_btjd,sektor,hloubka_procent,delka_h,snr,sektoru_dat,zdroj,podobne_poklesy,hodnoceni
+233096374,2910.457,59,2.873,13,61.7,31,QLP,3300.19,KANDIDAT - prohlednout graf
+233096374,2924.209,59,2.636,4.5,39.5,31,QLP,3300.19;3638.55,KANDIDAT - prohlednout graf
+229701918,3299.611,73,1.845,6.5,35.3,39,QLP,,KANDIDAT - prohlednout graf
+233096374,3300.19,73,1.756,9,26.9,31,QLP,2924.21;2924.43;2911.01,KANDIDAT - prohlednout graf
+233096374,2924.427,59,1.656,4.5,24.8,31,QLP,3300.19;3300.59,KANDIDAT - prohlednout graf
+233234772,3505.478,80,1.817,13,23.2,39,QLP,3491.78,KANDIDAT - prohlednout graf
+233234772,3491.778,80,1.809,13,23.1,39,QLP,3505.48,KANDIDAT - prohlednout graf
+233096374,2911.007,59,1.063,13,22.8,31,QLP,2896.46;3300.59;3299.79,KANDIDAT - prohlednout graf
+233096374,2896.457,58,0.746,13,21.7,31,QLP,2911.01;3300.59;3299.79,KANDIDAT - prohlednout graf
+233096374,3288.018,73,2.374,2,20.5,31,QLP,2923.80;3623.99,KANDIDAT - prohlednout graf
+233096374,3287.851,73,2.158,2,18.7,31,QLP,2923.80;3623.99,KANDIDAT - prohlednout graf
+229740239,3624.018,85,1.994,2,17.1,40,QLP,3597.06;3610.80,KANDIDAT - prohlednout graf
+233096374,3300.59,73,1.088,9,16.7,31,QLP,2924.43;2911.01;2896.46,KANDIDAT - prohlednout graf
+233096374,3623.99,85,2.437,2,16.7,31,QLP,2923.80;3288.02;3287.85,KANDIDAT - prohlednout graf
+229607607,3491.39,80,1.403,9,16.6,39,QLP,,KANDIDAT - prohlednout graf
+236762887,2867.54,57,0.338,9,16.0,38,QLP,2853.44;2938.01,KANDIDAT - prohlednout graf
+233234772,3313.358,74,2.093,2,15.1,39,QLP,3597.07,KANDIDAT - prohlednout graf
+229701918,3314.191,74,1.008,6.5,15.0,39,QLP,3595.80,KANDIDAT - prohlednout graf
+233096374,2897.007,58,0.509,13,14.8,31,QLP,,KANDIDAT - prohlednout graf
+236773012,3650.365,86,2.661,3,14.7,38,QLP,3329.81;3636.86;3638.48;3636.68,KANDIDAT - prohlednout graf
+219758701,3532.028,81,0.483,13,14.0,39,QLP,2937.44;3642.66,KANDIDAT - prohlednout graf
+236773012,3650.073,86,2.533,3,14.0,38,QLP,3329.81;3636.86;3638.48;3636.68,KANDIDAT - prohlednout graf
+233096374,3299.79,73,0.885,9,13.6,31,QLP,2911.01;2896.46,KANDIDAT - prohlednout graf
+219883646,3532.511,81,0.905,4.5,13.4,40,QLP,3595.86;3372.53;3517.35;3386.89,KANDIDAT - prohlednout graf
+236773012,3636.677,86,2.269,3,12.5,38,QLP,3597.06;3329.81;3650.36;3650.07;3638.48,KANDIDAT - prohlednout graf
+229607607,3504.427,80,1.181,3,11.9,39,QLP,3596.46;3595.78;3329.77;3596.98;3595.86,KANDIDAT - prohlednout graf
+233234772,3313.442,74,1.656,2,11.9,39,QLP,3597.07;3596.47,KANDIDAT - prohlednout graf
+236762887,2853.44,57,0.247,9,11.7,38,QLP,2867.54,KANDIDAT - prohlednout graf
+229701918,3301.607,73,0.427,13,11.4,39,QLP,2925.19;3302.66;3288.01;2911.59,KANDIDAT - prohlednout graf
+229740239,2938.476,60,0.42,2,11.1,40,QLP,3595.77;3559.74;3596.96;3596.77;2937.09;3638.53;3595.85,KANDIDAT - prohlednout graf
+236773012,3287.04,73,0.46,9,11.1,38,QLP,,KANDIDAT - prohlednout graf
+229701918,3302.657,73,0.406,13,10.8,39,QLP,2925.19;3301.61;3288.01;2911.59,KANDIDAT - prohlednout graf
+229607607,3490.84,80,0.902,9,10.7,39,QLP,2925.24;2911.59,KANDIDAT - prohlednout graf
+219758701,3518.574,81,0.568,3,10.6,39,QLP,2937.79;2937.12;3596.03,KANDIDAT - prohlednout graf
+229701918,3288.007,73,0.384,13,10.2,39,QLP,2925.19;3301.61;3302.66;2911.59,KANDIDAT - prohlednout graf
+233234772,3313.275,74,1.419,2,10.2,39,QLP,3597.07;3596.47;3327.34,KANDIDAT - prohlednout graf
+229701918,3650.462,86,2.255,2,9.7,39,QLP,3597.01;3329.81,KANDIDAT - prohlednout graf
+233690355,3598.143,84,0.891,2,9.2,38,QLP,3596.48;3638.49;3595.77;3585.20;3642.61;3596.96,KANDIDAT - prohlednout graf
+219883646,3372.532,76,1.027,3,9.1,40,QLP,3596.46;3532.51;3596.97;3596.79,KANDIDAT - prohlednout graf
+233234772,3504.928,80,0.674,13,8.6,39,QLP,3595.79;3610.71,KANDIDAT - prohlednout graf
+229701918,3314.511,74,0.623,3,8.5,39,QLP,3595.80,KANDIDAT - prohlednout graf
+233234772,3313.525,74,1.181,2,8.5,39,QLP,3596.47;3596.98;3327.34,KANDIDAT - prohlednout graf
+219883646,3517.355,81,0.56,4.5,8.3,40,QLP,3595.86;3386.89,KANDIDAT - prohlednout graf
+219758701,2937.789,60,0.563,2,8.2,39,QLP,3518.57;3596.03,KANDIDAT - prohlednout graf
+229713272,3292.006,73,0.219,13,8.2,40,QLP,,KANDIDAT - prohlednout graf
+236762887,3485.934,80,0.534,2,7.9,38,QLP,3596.81;2923.78;3559.74,KANDIDAT - prohlednout graf
+219799303,3616.643,85,0.273,6.5,7.8,40,QLP,3642.06;2940.33;3642.33;2925.96,KANDIDAT - prohlednout graf
+229740239,3596.379,84,4.938,2,165.6,40,QLP,3623.93;3610.88,prilis hluboky (spis dvojhvezda); soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236762887,3596.379,84,8.245,2,140.1,38,QLP,,prilis hluboky (spis dvojhvezda); soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236773012,3596.379,84,4.739,2,109.6,38,QLP,3650.22,prilis hluboky (spis dvojhvezda); soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219799303,3596.372,84,6.369,2,103.5,40,QLP,,prilis hluboky (spis dvojhvezda); soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219883646,3596.372,84,6.602,2,91.1,40,QLP,,prilis hluboky (spis dvojhvezda); soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229701918,3596.379,84,5.738,2,89.9,39,QLP,3638.52,prilis hluboky (spis dvojhvezda); soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229607607,3596.379,84,5.798,2,86.1,39,QLP,,prilis hluboky (spis dvojhvezda); soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229713272,3596.379,84,6.449,2,77.4,40,QLP,,prilis hluboky (spis dvojhvezda); soucasne u 10 dalsich hvezd (chyba dalekohledu)
+233096374,2923.99,59,5.139,4.5,77.0,31,QLP,3638.55,prilis hluboky (spis dvojhvezda); soucasne u 3 dalsich hvezd (chyba dalekohledu)
+233234772,3596.386,84,6.209,2,66.1,39,QLP,,prilis hluboky (spis dvojhvezda); soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229607607,3491.79,80,5.497,9,65.2,39,QLP,,prilis hluboky (spis dvojhvezda)
+233690355,3596.379,84,6.231,2,64.1,38,QLP,,prilis hluboky (spis dvojhvezda); soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219758701,3596.372,84,6.12,2,58.0,39,QLP,,prilis hluboky (spis dvojhvezda); soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236762887,3597.059,84,2.997,2,50.9,38,QLP,,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229740239,3597.059,84,1.388,2,46.5,40,QLP,3610.80;3624.02,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+233096374,2923.802,59,3.197,3,43.9,31,QLP,3638.55;3288.02;3287.85;3623.99,prilis hluboky (spis dvojhvezda); soucasne u 3 dalsich hvezd (chyba dalekohledu)
+229607607,2923.657,59,3.229,2,42.5,39,QLP,3505.93,prilis hluboky (spis dvojhvezda); soucasne u 3 dalsich hvezd (chyba dalekohledu)
+219799303,3597.067,84,2.295,2,37.3,40,QLP,,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236762887,3596.462,84,2.126,2,36.1,38,QLP,,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236762887,3595.802,84,1.619,4.5,34.4,38,QLP,,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236773012,3597.059,84,1.429,2,33.1,38,QLP,3329.81;2923.66;3636.68,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229740239,3623.934,85,3.736,2,32.1,40,QLP,3596.38;3610.88,prilis hluboky (spis dvojhvezda)
+229607607,3505.927,80,3.038,3,30.5,39,QLP,2923.66;3597.06,prilis hluboky (spis dvojhvezda); soucasne u 2 dalsich hvezd (chyba dalekohledu)
+229701918,3597.011,84,1.606,3,30.1,39,QLP,3329.81;3650.46,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229740239,3596.462,84,0.883,2,29.6,40,QLP,3559.74;2937.09;3638.53,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236762887,3596.962,84,1.73,2,29.4,38,QLP,3642.64,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219883646,3597.067,84,2.099,2,29.0,40,QLP,,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236773012,3329.809,74,1.805,2,28.9,38,QLP,3597.06;3650.36;3650.07;3638.48;3636.68,par uletlych bodu; soucasne u 2 dalsich hvezd (chyba dalekohledu)
+229701918,3329.809,74,2.482,2,28.8,39,QLP,3597.01;3638.52;3650.46,par uletlych bodu; soucasne u 2 dalsich hvezd (chyba dalekohledu)
+229607607,3597.059,84,1.922,2,28.5,39,QLP,3505.93;3595.78;3329.77;3504.43,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229740239,3610.879,85,3.261,2,28.0,40,QLP,3596.38;3623.93;3624.02,prilis hluboky (spis dvojhvezda); soucasne u 2 dalsich hvezd (chyba dalekohledu)
+236762887,2937.457,60,1.103,13,24.5,38,QLP,,soucasne u 3 dalsich hvezd (chyba dalekohledu)
+233096374,3638.552,86,3.925,3,24.3,31,QLP,2923.99;2923.80;2924.21;3288.02;3623.99,prilis hluboky (spis dvojhvezda); soucasne u 5 dalsich hvezd (chyba dalekohledu)
+219758701,3597.011,84,2.068,3,23.8,39,QLP,3595.82,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236773012,2923.657,59,1.067,2,23.1,38,QLP,3597.06;3596.48;3595.77,soucasne u 3 dalsich hvezd (chyba dalekohledu)
+219799303,3595.792,84,1.04,4.5,23.0,40,QLP,,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236773012,3650.219,86,4.08,3,22.5,38,QLP,3596.38;3636.86;3638.48,prilis hluboky (spis dvojhvezda)
+229740239,3595.768,84,0.66,2,22.1,40,QLP,3559.74;3596.96;3596.77;2937.09;3638.53;2938.48,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229713272,3597.059,84,1.804,2,21.7,40,QLP,3638.49,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229740239,3559.74,83,0.568,2,21.3,40,QLP,3596.46;3595.77;3596.96;3596.77;2937.09;3638.53;3595.85;2938.48,par uletlych bodu; soucasne u 4 dalsich hvezd (chyba dalekohledu)
+236773012,3636.865,86,3.671,4.5,21.2,38,QLP,3650.22;3650.36;3650.07,prilis hluboky (spis dvojhvezda)
+233234772,3597.067,84,1.968,2,21.0,39,QLP,3313.36;3313.44;3313.27,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229607607,3596.462,84,1.388,2,20.6,39,QLP,3329.77;3504.43,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219799303,3596.469,84,1.238,2,20.1,40,QLP,3642.64,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229701918,3596.462,84,1.26,2,19.7,39,QLP,,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229607607,3595.782,84,1.306,2,19.4,39,QLP,3597.06;3329.77;3596.98;3504.43,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219883646,3596.456,84,1.36,2,18.8,40,QLP,3372.53,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229607607,3329.768,74,1.608,2,18.6,39,QLP,3597.06;3596.46;3595.78;3596.98;3504.43,par uletlych bodu; soucasne u 2 dalsich hvezd (chyba dalekohledu)
+229607607,2925.24,59,0.653,9,18.5,39,QLP,2911.59;3490.84,soucasne u 2 dalsich hvezd (chyba dalekohledu)
+233690355,3597.059,84,1.756,2,18.1,38,QLP,3638.49,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229701918,3595.802,84,0.884,4.5,17.9,39,QLP,3314.19;3314.51,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236773012,3596.476,84,0.765,2,17.7,38,QLP,2923.66,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236773012,3595.768,84,0.76,2,17.6,38,QLP,2923.66;3596.96,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229740239,3610.795,85,2.033,2,17.5,40,QLP,3597.06;3624.02,soucasne u 2 dalsich hvezd (chyba dalekohledu)
+219758701,2937.438,60,0.661,6.5,17.3,39,QLP,3532.03;3642.66,soucasne u 3 dalsich hvezd (chyba dalekohledu)
+219883646,3595.861,84,0.609,9,17.2,40,QLP,3532.51;3517.35;3610.68;3386.89,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219799303,3596.969,84,1.049,2,17.0,40,QLP,3642.64,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229701918,3638.518,86,3.83,2,16.5,39,QLP,3596.38;3329.81,prilis hluboky (spis dvojhvezda); soucasne u 5 dalsich hvezd (chyba dalekohledu)
+229607607,3596.976,84,1.098,2,16.3,39,QLP,3595.78;3329.77;3595.86;3504.43,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229740239,3596.962,84,0.469,2,15.7,40,QLP,3595.77;3559.74;2937.09;3638.53;3595.85;2938.48,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229607607,2911.59,59,0.544,9,15.4,39,QLP,2925.24,soucasne u 2 dalsich hvezd (chyba dalekohledu)
+229740239,3596.768,84,0.457,2,15.3,40,QLP,3595.77;3559.74;2937.09;3638.53;2938.48,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219758701,3595.824,84,1.322,3,15.2,39,QLP,3597.01,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236762887,3596.032,84,0.881,2,15.0,38,QLP,3642.64;3485.93,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219799303,3642.636,86,0.908,2,14.9,40,QLP,3596.47;3596.97;3596.76;3596.02,soucasne u 6 dalsich hvezd (chyba dalekohledu)
+229740239,2937.087,60,0.554,2,14.7,40,QLP,3596.46;3595.77;3559.74;3596.96;3596.77;3638.53;3595.85;2938.48,jen na jedne strane (schod v datech?); soucasne u 3 dalsich hvezd (chyba dalekohledu)
+229713272,3638.49,86,1.225,2,14.3,40,QLP,3597.06;3596.48;3595.77,par uletlych bodu; soucasne u 5 dalsich hvezd (chyba dalekohledu)
+219758701,3596.456,84,1.482,2,14.1,39,QLP,,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229740239,3638.531,86,0.672,2,14.0,40,QLP,3596.46;3595.77;3559.74;3596.96;3596.77;2937.09;2938.48,par uletlych bodu; soucasne u 5 dalsich hvezd (chyba dalekohledu)
+236773012,3638.476,86,2.634,2,13.2,38,QLP,3329.81;3650.22;3650.36;3650.07;3636.68,par uletlych bodu; soucasne u 5 dalsich hvezd (chyba dalekohledu)
+236773012,3596.962,84,0.567,2,13.1,38,QLP,3595.77;3559.74,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229607607,3595.865,84,0.862,2,12.8,39,QLP,3596.98;3504.43,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219883646,3596.97,84,0.91,2,12.6,40,QLP,3372.53;3559.73,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229713272,3596.476,84,0.995,2,12.0,40,QLP,3638.49,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+233234772,3596.469,84,1.123,2,12.0,39,QLP,3313.44;3313.27;3313.52;3327.34,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229701918,2925.19,59,0.455,9,11.7,39,QLP,3301.61;3302.66;3288.01;2911.59,soucasne u 2 dalsich hvezd (chyba dalekohledu)
+229740239,3595.851,84,0.349,2,11.7,40,QLP,3596.96;2937.09;2938.48,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219799303,3596.761,84,0.715,2,11.6,40,QLP,3642.64,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219799303,3642.056,86,0.422,6.5,10.9,40,QLP,3616.64,soucasne u 2 dalsich hvezd (chyba dalekohledu)
+219799303,3596.025,84,0.667,2,10.8,40,QLP,3642.64;2937.05,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236773012,3559.74,83,0.372,2,10.8,38,QLP,3596.96,par uletlych bodu; soucasne u 4 dalsich hvezd (chyba dalekohledu)
+233234772,3595.789,84,0.622,6.5,10.7,39,QLP,3504.93;3610.71,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+233690355,3596.476,84,1.011,2,10.4,38,QLP,3598.14;3638.49;3585.20;3642.61,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+229713272,3595.768,84,0.841,2,10.1,40,QLP,3638.49;3596.96;3598.17,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+236762887,3642.643,86,1.244,2,10.0,38,QLP,3596.96;3596.03,soucasne u 6 dalsich hvezd (chyba dalekohledu)
+236762887,3596.809,84,0.572,2,9.7,38,QLP,2923.78;3485.93;3559.74,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219883646,3642.628,86,0.348,13,9.2,40,QLP,3610.68;2852.63,soucasne u 6 dalsich hvezd (chyba dalekohledu)
+219883646,3596.789,84,0.65,2,9.0,40,QLP,3372.53;3559.73,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219883646,3559.733,83,0.588,2,8.9,40,QLP,3596.97;3596.79,par uletlych bodu; soucasne u 4 dalsich hvezd (chyba dalekohledu)
+229701918,2911.59,59,0.346,9,8.9,39,QLP,2925.19;3301.61;3302.66;3288.01,soucasne u 2 dalsich hvezd (chyba dalekohledu)
+236762887,2938.007,60,0.398,13,8.8,38,QLP,2867.54;2853.44,jen na jedne strane (schod v datech?); soucasne u 2 dalsich hvezd (chyba dalekohledu)
+229713272,3559.726,83,0.467,2,8.5,40,QLP,3596.96;3598.17,par uletlych bodu; soucasne u 4 dalsich hvezd (chyba dalekohledu)
+219883646,3642.078,86,0.314,13,8.4,40,QLP,2852.63,soucasne u 2 dalsich hvezd (chyba dalekohledu)
+229713272,3642.64,86,0.544,9,8.3,40,QLP,3506.21,soucasne u 6 dalsich hvezd (chyba dalekohledu)
+233690355,3638.49,86,1.309,2,8.3,38,QLP,3597.06;3596.48;3598.14;3642.61,par uletlych bodu; soucasne u 5 dalsich hvezd (chyba dalekohledu)
+233234772,3596.983,84,0.768,2,8.2,39,QLP,3313.52;3327.34,soucasne u 10 dalsich hvezd (chyba dalekohledu)
+219883646,3610.678,85,0.538,13,8.0,40,QLP,3595.86;3642.63;3386.89,soucasne u 2 dalsich hvezd (chyba dalekohledu)
+233690355,2911.521,59,0.448,4.5,8.0,38,QLP,,soucasne u 2 dalsich hvezd (chyba dalekohledu)
+236762887,2923.782,59,0.387,3,7.9,38,QLP,3596.81;3485.93;3559.74,soucasne u 3 dalsich hvezd (chyba dalekohledu)
+236762887,3559.74,83,0.353,2,7.7,38,QLP,2923.78;3485.93,par uletlych bodu; soucasne u 4 dalsich hvezd (chyba dalekohledu)
+219758701,3642.661,86,0.438,9,7.6,39,QLP,2937.44;3532.03,soucasne u 5 dalsich hvezd (chyba dalekohledu)

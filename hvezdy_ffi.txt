@@ -1,0 +1,17 @@
+# Vyber pro osamocene prechody: RA 270.0 Dec 66.56 r 6.0 st.
+TIC 219883646   # Tmag 12.3, Teff 6115 K, R 1.38 Rslunce, kont 0.00
+TIC 229607607   # Tmag 12.2, Teff 6167 K, R 1.32 Rslunce, kont 0.01
+TIC 232616502   # Tmag 11.2, Teff 6023 K, R 1.50 Rslunce, kont 0.03
+TIC 236773012   # Tmag 11.4, Teff 5797 K, R 1.69 Rslunce, kont 0.03
+TIC 233234772   # Tmag 12.4, Teff 6290 K, R 1.69 Rslunce, kont 0.10
+TIC 233690355   # Tmag 12.2, Teff 5147 K, R 0.79 Rslunce, kont 0.08
+TIC 229700019   # Tmag 11.0, Teff 4495 K, R 0.70 Rslunce, kont 0.02
+TIC 233096374   # Tmag 12.3, Teff 5694 K, R 1.03 Rslunce, kont 0.03
+TIC 229713272   # Tmag 11.9, Teff 6104 K, R 1.04 Rslunce, kont 0.03
+TIC 219808895   # Tmag 11.0, Teff 6299 K, R 2.01 Rslunce, kont 0.07
+TIC 233210206   # Tmag 10.9, Teff 5827 K, R 0.87 Rslunce, kont 0.00
+TIC 229701918   # Tmag 12.1, Teff 5604 K, R 1.98 Rslunce, kont 0.01
+TIC 229740239   # Tmag 10.8, Teff 6498 K, R 2.57 Rslunce, kont 0.01
+TIC 219799303   # Tmag 11.8, Teff 5929 K, R 1.30 Rslunce, kont 0.02
+TIC 219758701   # Tmag 12.3, Teff 5816 K, R 1.31 Rslunce, kont 0.01
+TIC 236762887   # Tmag 12.0, Teff 6227 K, R 1.42 Rslunce, kont 0.02
