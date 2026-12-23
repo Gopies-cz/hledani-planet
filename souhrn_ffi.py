@@ -46,12 +46,12 @@ for r in vysledky:
         radky.append(dict(
             tic=r["tic"], cas_btjd=round(u["cas"], 3), sektor=u["sektor"],
             hloubka_procent=round(u["hloubka"] * 100, 3), delka_h=u["delka_h"],
-            snr=round(u["snr"], 1), sektoru_dat=r.get("sektoru"), zdroj=r.get("autor"),
+            snr=round(u["snr"], 1), snr_lokalni=round(u.get("snr_lokalni", 0), 1), sektoru_dat=r.get("sektoru"), zdroj=r.get("autor"),
             podobne_poklesy=";".join(f"{v['cas']:.2f}" for v in podobne),
             hodnoceni="; ".join(problemy) if problemy else "KANDIDAT - prohlednout graf"))
 radky.sort(key=lambda x: (not x["hodnoceni"].startswith("KANDIDAT"), -x["snr"]))
 
-pole = ["tic", "cas_btjd", "sektor", "hloubka_procent", "delka_h", "snr", "sektoru_dat", "zdroj",
+pole = ["tic", "cas_btjd", "sektor", "hloubka_procent", "delka_h", "snr", "snr_lokalni", "sektoru_dat", "zdroj",
         "podobne_poklesy", "hodnoceni"]
 with open(os.path.join(SLOZKA, "udalosti.csv"), "w", newline="", encoding="utf-8") as s:
     w = csv.DictWriter(s, fieldnames=pole)
@@ -74,7 +74,7 @@ with open(os.path.join(SLOZKA, "souhrn.md"), "w", encoding="utf-8") as s:
         s.write(f"- preskoceno ({k}): {v}\n")
     if umele:
         s.write(f"- KONTROLA: umely prechod nalezen u {sum(r['umely_nalezen'] for r in umele)} "
-                f"z {len(umele)} hvezd\n")
+                f"z {len(umele)} hvezd (SNR: {', '.join('%.1f' % r.get('umely_snr', 0) for r in umele)})\n")
     s.write(f"- silnych poklesu: {len(radky)}, z toho kandidatu po kontrolach: {len(kand)}\n\n")
     s.write("| TIC | cas | hloubka % | delka h | SNR | hodnoceni |\n|---|---|---|---|---|---|\n")
     for x in radky[:60]:

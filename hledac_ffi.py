@@ -50,7 +50,13 @@ def stahni(tic):
             sel = sel[np.sort(prvni)]
             for i in range(len(sel)):
                 try:
-                    lc = sel[i].download(quality_bitmask="default")
+                    if autor == "QLP":
+                        try:
+                            lc = sel[i].download(quality_bitmask="hardest", flux_column="kspsap_flux")
+                        except Exception:
+                            lc = sel[i].download(quality_bitmask="hardest")
+                    else:
+                        lc = sel[i].download(quality_bitmask="hard")
                     if lc is not None:
                         vysledek.append(lc)
                 except Exception as e:
@@ -83,6 +89,16 @@ def vyrovnej(t, f):
     # odstrani jednotlive body nahoru (kosmicke paprsky apod.)
     mad = 1.4826 * np.nanmedian(np.abs(ploche[ok] - np.nanmedian(ploche[ok])))
     ok &= ploche < 1 + 5 * mad
+    # useky po 0.5 dne s vyrazne vetsim rozptylem nez obvykle (rozptylene svetlo apod.) zahodit
+    biny = np.floor((t - t[0]) / 0.5).astype(int)
+    rozptyl = np.full(biny.max() + 1, np.nan)
+    for b in np.unique(biny[ok]):
+        m = ok & (biny == b)
+        if m.sum() >= 5:
+            rozptyl[b] = 1.4826 * np.median(np.abs(ploche[m] - np.median(ploche[m])))
+    typicky = np.nanmedian(rozptyl)
+    spatne = (rozptyl > 2.0 * typicky) | np.isnan(rozptyl)
+    ok &= ~spatne[biny]
     return ok, ploche, trend
 
 
@@ -133,15 +149,30 @@ def hledej_udalosti(t, f, s):
     for u in udalosti:
         if all(abs(u["cas"] - v["cas"]) > max(u["delka_h"], v["delka_h"]) / 24 for v in vybrane):
             vybrane.append(u)
-    return vybrane[:15]
+    return vybrane[:40]
 
 
 def zkontroluj(u, t, f):
-    """Jednoduche kontroly tvaru: neni to jeden ulet? je to pokles s okraji?"""
+    """Jednoduche kontroly tvaru: neni to jeden ulet? je to pokles s okraji? je okoli klidne?"""
     d = u["delka_h"] / 24
     v = np.abs(t - u["cas"]) < d / 2
     if v.sum() < 4:
         return "malo bodu"
+    # sum v okoli +-2.5 dne na stejne casove skale
+    okoli = (np.abs(t - u["cas"]) < 2.5) & ~(np.abs(t - u["cas"]) < d)
+    if okoli.sum() > 20:
+        tt, ff = t[okoli], f[okoli]
+        biny = np.floor((tt - tt[0]) / d)
+        _, inv, pocty = np.unique(biny, return_inverse=True, return_counts=True)
+        prum = (np.bincount(inv, weights=ff) / pocty)[pocty >= 3]
+        if prum.size >= 6:
+            lok_sigma = 1.4826 * np.median(np.abs(prum - np.median(prum)))
+            u["snr_lokalni"] = float(u["hloubka"] / lok_sigma) if lok_sigma > 0 else 0.0
+            podobne = np.sum(1 - prum > 0.5 * u["hloubka"])
+            if u["snr_lokalni"] < 6:
+                return "v okoli je velky sum"
+            if podobne >= 2:
+                return "v okoli jsou dalsi podobne poklesy (hlucny usek)"
     ff = np.sort(f[v])
     bez_nejhorsich = ff[max(1, v.sum() // 10):]            # vyhod 10 % nejnizsich bodu
     if 1 - bez_nejhorsich.mean() < 0.5 * u["hloubka"]:
@@ -158,9 +189,9 @@ def zkontroluj(u, t, f):
     return ""
 
 
-def vloz_umely(t, f, rng):
-    """Vlozi jeden umely prechod do nahodneho mista s daty (kontrola citlivosti)."""
-    kandidati = t[(t > t[0] + 2) & (t < t[-1] - 2)]
+def vloz_umely(t_dobre, f, rng, t):
+    """Vlozi jeden umely prechod do nahodneho mista s dobrymi daty (kontrola citlivosti)."""
+    kandidati = t_dobre[(t_dobre > t[0] + 2) & (t_dobre < t[-1] - 2)]
     tc = float(rng.choice(kandidati))
     d = UMELY["delka_h"] / 24
     faze = np.abs(t - tc) / (d / 2)
@@ -170,7 +201,8 @@ def vloz_umely(t, f, rng):
 
 # ---------------------------------------------------------------- grafy
 def nakresli(tic, t, surovy, trend, ploche, ok, udalosti, soubor, autor):
-    ukaz = [u for u in udalosti if u["snr"] >= PRAH_KANDIDAT][:4]
+    ukaz = sorted([u for u in udalosti if u["snr"] >= PRAH_KANDIDAT],
+                  key=lambda u: (bool(u.get("problem")), -u["snr"]))[:4]
     n = max(1, len(ukaz))
     fig = plt.figure(figsize=(14, 3.2 + 3.2 * ((n + 1) // 2)))
     ax0 = fig.add_subplot(1 + (n + 1) // 2, 1, 1)
@@ -219,7 +251,8 @@ def zpracuj(tic, vlozit=False, rng=None, demo_data=None):
         t, f, s = priprav(lcs)
     umely = None
     if vlozit:
-        f, umely = vloz_umely(t, f, rng)
+        ok0, _, _ = vyrovnej(t, f)
+        f, umely = vloz_umely(t[ok0], f, rng, t)
     ok, ploche, trend = vyrovnej(t, f)
     udalosti = hledej_udalosti(t[ok], ploche[ok], s[ok])
     for u in udalosti:
@@ -228,10 +261,11 @@ def zpracuj(tic, vlozit=False, rng=None, demo_data=None):
                     dnu_dat=round(float(len(t) * np.median(np.diff(t))), 1),
                     rozsah_dnu=round(float(t[-1] - t[0]), 1), udalosti=udalosti, chyba="")
     if umely is not None:
-        nalez = [u for u in udalosti if abs(u["cas"] - umely) < 0.25 and u["snr"] >= PRAH_KANDIDAT]
+        nalez = [u for u in udalosti if abs(u["cas"] - umely) < 0.25]
         vysledek["umely_cas"] = umely
-        vysledek["umely_nalezen"] = bool(nalez)
-    if any(u["snr"] >= PRAH_KANDIDAT for u in udalosti):
+        vysledek["umely_snr"] = max([u["snr"] for u in nalez], default=0)
+        vysledek["umely_nalezen"] = any(u["snr"] >= PRAH_KANDIDAT and not u["problem"] for u in nalez)
+    if any(u["snr"] >= PRAH_KANDIDAT and not u["problem"] for u in udalosti):
         nakresli(tic, t, f, trend, ploche, ok, udalosti,
                  os.path.join(SLOZKA, f"TIC_{tic}.png"), autor)
     return vysledek
@@ -284,7 +318,7 @@ if __name__ == "__main__":
             r = dict(tic=tic, chyba=f"{type(e).__name__}: {e}"[:200])
         silne = [u for u in r.get("udalosti", []) if u["snr"] >= PRAH_KANDIDAT]
         print(f"  TIC {tic}: {r.get('sektoru','-')} sektoru, {len(silne)} silnych udalosti "
-              f"{r.get('chyba','')} {'UMELY NALEZEN' if r.get('umely_nalezen') else ''} "
+              f"{r.get('chyba','')} {'umely: SNR %.1f %s' % (r.get('umely_snr', 0), 'NALEZEN' if r.get('umely_nalezen') else 'nenalezen') if 'umely_cas' in r else ''} "
               f"({time.time() - start:.0f} s)", flush=True)
         with open(os.path.join(SLOZKA, "json", f"TIC_{tic}.json"), "w") as s:
             json.dump(r, s)
