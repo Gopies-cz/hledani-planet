@@ -107,7 +107,11 @@ def vyrovnej(t, f):
 # ---------------------------------------------------------------- hledani
 def hledej_udalosti(t, f, s):
     """Pro kazdou delku prechodu posouva 'okenko' po datech a hleda misto, kde je jas nizsi."""
-    kadence = np.median(np.diff(t))
+    # interval mezi snimky se v ruznych letech lisi (30 min, 10 min, 200 s) -> zvlast pro kazdy sektor
+    kad_sektoru = {}
+    for sek in np.unique(s):
+        tt = t[s == sek]
+        kad_sektoru[sek] = np.median(np.diff(tt)) if tt.size > 2 else np.nan
     csum = np.r_[0, np.cumsum(f - 1)]
     udalosti = []
     for D in DELKY_H:
@@ -120,7 +124,7 @@ def hledej_udalosti(t, f, s):
             biny = np.floor((tt - tt[0]) / d)
             _, inv, pocty = np.unique(biny, return_inverse=True, return_counts=True)
             prumery = np.bincount(inv, weights=ff) / pocty
-            plne = pocty >= 0.6 * d / kadence
+            plne = pocty >= 0.6 * d / kad_sektoru[sek]
             if plne.sum() > 10:
                 stred = np.median(prumery[plne])
                 sum_sektor[sek] = 1.4826 * np.median(np.abs(prumery[plne] - stred))
@@ -128,8 +132,9 @@ def hledej_udalosti(t, f, s):
         a = np.searchsorted(t, stredy - d / 2)
         b = np.searchsorted(t, stredy + d / 2)
         n = b - a
-        ocekavano = d / kadence
-        dost = n >= max(4, 0.7 * ocekavano)
+        sek_stredu = s[np.clip(a, 0, t.size - 1)]
+        ocekavano = d / np.array([kad_sektoru[k] for k in sek_stredu])
+        dost = n >= np.maximum(4, 0.7 * ocekavano)
         # data musi byt i kolem prechodu (ne na kraji mezery)
         pred = np.searchsorted(t, stredy - 1.5 * d)
         po = np.searchsorted(t, stredy + 1.5 * d)
@@ -137,7 +142,6 @@ def hledej_udalosti(t, f, s):
         prumer = np.full(stredy.size, np.nan)
         prumer[dost] = (csum[b[dost]] - csum[a[dost]]) / n[dost]
         hloubka = -prumer
-        sek_stredu = s[np.clip(a, 0, t.size - 1)]
         sigma = np.array([sum_sektor.get(k, np.nan) for k in sek_stredu])
         snr = hloubka / sigma
         snr[~dost] = np.nan
@@ -260,7 +264,7 @@ def zpracuj(tic, vlozit=False, rng=None, demo_data=None):
     for u in udalosti:
         u["problem"] = zkontroluj(u, t[ok], ploche[ok])
     vysledek = dict(tic=tic, autor=autor, sektoru=int(len(np.unique(s))),
-                    dnu_dat=round(float(len(t) * np.median(np.diff(t))), 1),
+                    dnu_dat=round(float(np.sum(np.minimum(np.diff(t), 0.05))), 1),
                     rozsah_dnu=round(float(t[-1] - t[0]), 1), udalosti=udalosti, chyba="")
     if umely is not None:
         nalez = [u for u in udalosti if abs(u["cas"] - umely) < 0.25]
