@@ -1,4 +1,31 @@
-# Kontrola vylepseneho skriptu: znama planeta + dva falesne poplachy z prvniho kola
-WASP-126        # znama planeta -> ma vyjit KANDIDAT
-TIC 150249384   # promenna hvezda -> ma byt vyrazena
-TIC 349677041   # okraje useku dat -> ma byt vyrazena
+# Automaticky vyber: sektor 10, hvezdy bez kandidata na planetu
+TIC 124337079   # jasnost 11.7 mag
+TIC 382200997   # jasnost 11.3 mag
+TIC 150301189   # jasnost 11.6 mag
+TIC 308537620   # jasnost 10.7 mag
+TIC 293081694   # jasnost 9.5 mag
+TIC 458808688   # jasnost 10.9 mag
+TIC 278957617   # jasnost 9.7 mag
+TIC 306738858   # jasnost 9.6 mag
+TIC 140972368   # jasnost 10.1 mag
+TIC 41463811   # jasnost 10.9 mag
+TIC 30392170   # jasnost 10.3 mag
+TIC 22141032   # jasnost 10.8 mag
+TIC 177256161   # jasnost 10.7 mag
+TIC 149391142   # jasnost 10.4 mag
+TIC 30025669   # jasnost 11.0 mag
+TIC 220405171   # jasnost 11.3 mag
+TIC 149423694   # jasnost 11.2 mag
+TIC 410450824   # jasnost 9.5 mag
+TIC 335630732   # jasnost 9.4 mag
+TIC 9261534   # jasnost 11.6 mag
+TIC 276666216   # jasnost 10.6 mag
+TIC 177161030   # jasnost 9.6 mag
+TIC 423604172   # jasnost 11.0 mag
+TIC 388106831   # jasnost 10.2 mag
+TIC 397431857   # jasnost 9.8 mag
+TIC 30271577   # jasnost 10.3 mag
+TIC 158644328   # jasnost 9.4 mag
+TIC 286166627   # jasnost 9.5 mag
+TIC 439927062   # jasnost 9.5 mag
+TIC 15373882   # jasnost 10.4 mag
