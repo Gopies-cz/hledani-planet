@@ -28,7 +28,7 @@ jobs:
           cache: pip
 
       - name: Instalace knihoven
-        run: pip install lightkurve matplotlib numpy astropy
+        run: pip install -r requirements.txt
 
       - name: Hledani planet
         run: PYTHONWARNINGS=ignore python hledac_planet.py --seznam hvezdy.txt

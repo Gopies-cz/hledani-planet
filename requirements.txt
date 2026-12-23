@@ -1,0 +1,4 @@
+lightkurve
+matplotlib
+numpy
+astropy
