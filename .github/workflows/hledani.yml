@@ -5,8 +5,14 @@ on:
     paths:
       - "hvezdy.txt"
       - "hledac_planet.py"
-      - ".github/workflows/hledani.yml"
   workflow_dispatch:
+    inputs:
+      pocet:
+        description: "Kolik novych hvezd bez kandidata vybrat (0 = pouzit hvezdy.txt)"
+        default: "0"
+      sektor:
+        description: "Sektor TESS, ze ktereho se hvezdy vybiraji"
+        default: "5"
 
 permissions:
   contents: write
@@ -18,7 +24,7 @@ concurrency:
 jobs:
   hledej:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
 
@@ -30,14 +36,19 @@ jobs:
       - name: Instalace knihoven
         run: pip install -r requirements.txt
 
+      - name: Vyber novych hvezd
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.pocet != '0' }}
+        run: python vyber_hvezd.py ${{ inputs.sektor }} ${{ inputs.pocet }} && cat hvezdy.txt
+
       - name: Hledani planet
         run: PYTHONWARNINGS=ignore python hledac_planet.py --seznam hvezdy.txt
 
       - name: Ulozeni vysledku do repozitare
+        if: always()
         run: |
           git config user.name "hledac-planet"
           git config user.email "actions@github.com"
-          git add vysledky
+          git add vysledky hvezdy.txt
           git commit -m "Vysledky hledani $(date -u +%Y-%m-%d_%H:%M)" || echo "Zadne nove vysledky"
           git pull --rebase
           git push

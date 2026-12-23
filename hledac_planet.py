@@ -31,8 +31,13 @@ def stahni_data(nazev):
     print(f"  {nazev}: {len(vysledky)} sektoru k dispozici, beru {min(len(vysledky), MAX_SEKTORU)}")
     lc = vysledky[:MAX_SEKTORU].download_all(quality_bitmask="default").stitch()
     lc = lc.remove_nans().remove_outliers(sigma_upper=4, sigma_lower=20)
-    lc = lc.flatten(window_length=901)   # odstrani pomale zmeny jasu hvezdy
-    return np.asarray(lc.time.value, float), np.asarray(lc.flux.value, float), len(vysledky)
+    return lc, len(vysledky)
+
+
+def vyrovnej(lc, maska=None):
+    """Odstrani pomale zmeny jasu hvezdy; maska = mista prechodu, ktera se nemaji 'zehlit'."""
+    ploche = lc.flatten(window_length=901, mask=maska)
+    return np.asarray(ploche.time.value, float), np.asarray(ploche.flux.value, float)
 
 
 def simulovana_hvezda(seed=1):
@@ -92,9 +97,16 @@ def zpracuj(nazev, demo=False):
     if demo:
         t, f = simulovana_hvezda()
         sektoru = 1
+        vysl, b = hledej(t, f)
     else:
-        t, f, sektoru = stahni_data(nazev)
-    vysl, b = hledej(t, f)
+        lc, sektoru = stahni_data(nazev)
+        t, f = vyrovnej(lc)
+        vysl, b = hledej(t, f)
+        # druhe kolo: prechody zakryjeme, aby je vyrovnani neoslabilo, a hledame znovu
+        maska = lc.create_transit_mask(period=b["perioda"], transit_time=b["t0"],
+                                       duration=b["delka"] * 2)
+        t, f = vyrovnej(lc, maska)
+        vysl, b = hledej(t, f)
     jmeno = nazev.replace(" ", "_").replace("/", "_")
     nakresli(t, f, vysl, b, nazev, os.path.join(SLOZKA, jmeno + ".png"))
     print(f"  -> perioda {b['perioda']:.4f} d, hloubka {b['hloubka']*100:.3f} %, "
