@@ -1,0 +1,32 @@
+=== Overeni TIC 458808688: perioda kolem 1.3497 d ===
+
+--- ExoFOP ---
+Jmena: None
+RA/Dec: None None
+ExoFOP chyba: float() argument must be a string or a real number, not 'NoneType'
+
+--- Automaticka detekce NASA (SPOC DV) ---
+Pocet DV produktu: 25
+   tess2019085221934-s0010-s0010-0000000458808688-00212_dvr.pdf
+   tess2019085221934-s0010-s0010-0000000458808688-00212_dvr.xml
+   tess2019085221934-s0010-s0010-0000000458808688-00446_dvr.pdf
+   tess2019085221934-s0010-s0010-0000000458808688-00446_dvr.xml
+   tess2019085221934-s0010-s0010-0000000458808688-00446_dvm.pdf
+   tess2019149095427-s0010-s0010-0000000458808688-00212_dvm.pdf
+   tess2019085221934-s0010-s0010-0000000458808688-01-00212_dvs.pdf
+   tess2019085221934-s0010-s0010-0000000458808688-01-00446_dvs.pdf
+   tess2019085221934-s0010-s0010-0000000458808688-00212_dvt.fits
+   tess2019085221934-s0010-s0010-0000000458808688-00446_dvt.fits
+
+--- SIMBAD (znama promenna nebo dvojhvezda v okoli 1') ---
+
+--- Gaia: sousedni hvezdy do 63" (3 pixely TESSu) ---
+
+--- Hloubka prechodu v jednotlivych sektorech ---
+Zpresneno: perioda 1.350913 d, T0 1570.8874 (BTJD), delka 2.66 h, hloubka 0.165 %, sila 52.5
+Pocet sektoru s daty: 3
+Sektor 10: hloubka 0.249 +- 0.008 %  (bodu v prechodu: 683)
+Sektor 63: hloubka 0.202 +- 0.007 %  (bodu v prechodu: 781)
+Sektor 64: hloubka 0.252 +- 0.007 %  (bodu v prechodu: 754)
+
+Hotovo.
