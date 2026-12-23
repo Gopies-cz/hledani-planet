@@ -74,7 +74,7 @@ with open(os.path.join(SLOZKA, "souhrn.md"), "w", encoding="utf-8") as s:
         s.write(f"- preskoceno ({k}): {v}\n")
     if umele:
         s.write(f"- KONTROLA: umely prechod nalezen u {sum(r['umely_nalezen'] for r in umele)} "
-                f"z {len(umele)} hvezd (SNR: {', '.join('%.1f' % r.get('umely_snr', 0) for r in umele)})\n")
+                f"z {len(umele)} hvezd (SNR a zbyle body: {', '.join('%.1f [%s]' % (r.get('umely_snr', 0), r.get('umely_zbylo_bodu', '?')) for r in umele)})\n")
     s.write(f"- silnych poklesu: {len(radky)}, z toho kandidatu po kontrolach: {len(kand)}\n\n")
     s.write("| TIC | cas | hloubka % | delka h | SNR | hodnoceni |\n|---|---|---|---|---|---|\n")
     for x in radky[:60]:

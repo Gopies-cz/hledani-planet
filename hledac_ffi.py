@@ -95,7 +95,9 @@ def vyrovnej(t, f):
     for b in np.unique(biny[ok]):
         m = ok & (biny == b)
         if m.sum() >= 5:
-            rozptyl[b] = 1.4826 * np.median(np.abs(ploche[m] - np.median(ploche[m])))
+            # rozptyl ze sousednich bodu: pomaly pokles (prechod) ho nezvetsi, rychly sum ano
+            dif = np.diff(ploche[m])
+            rozptyl[b] = 1.4826 * np.median(np.abs(dif - np.median(dif))) / np.sqrt(2)
     typicky = np.nanmedian(rozptyl)
     spatne = (rozptyl > 2.0 * typicky) | np.isnan(rozptyl)
     ok &= ~spatne[biny]
@@ -263,6 +265,8 @@ def zpracuj(tic, vlozit=False, rng=None, demo_data=None):
     if umely is not None:
         nalez = [u for u in udalosti if abs(u["cas"] - umely) < 0.25]
         vysledek["umely_cas"] = umely
+        v = np.abs(t - umely) < UMELY["delka_h"] / 48
+        vysledek["umely_zbylo_bodu"] = f"{int((v & ok).sum())}/{int(v.sum())}"
         vysledek["umely_snr"] = max([u["snr"] for u in nalez], default=0)
         vysledek["umely_nalezen"] = any(u["snr"] >= PRAH_KANDIDAT and not u["problem"] for u in nalez)
     if any(u["snr"] >= PRAH_KANDIDAT and not u["problem"] for u in udalosti):
