@@ -1,0 +1,105 @@
+name: Osamocene prechody
+
+on:
+  workflow_dispatch:
+    inputs:
+      pocet:
+        description: "Kolik novych hvezd vybrat (0 = pouzit hvezdy_ffi.txt)"
+        default: "120"
+      vlozit:
+        description: "Vlozit do dat umely prechod (kontrola citlivosti)"
+        type: boolean
+        default: false
+      oblast:
+        description: "RA DEC polomer (prazdne = severni oblast staleho pozorovani)"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  vyber:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Vyber hvezd
+        if: ${{ inputs.pocet != '0' }}
+        run: python vyber_ffi.py ${{ inputs.pocet }} ${{ inputs.oblast }}
+      - run: cat hvezdy_ffi.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seznam
+          path: hvezdy_ffi.txt
+
+  hledej:
+    needs: vyber
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        dil: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: seznam
+      - name: Hledani
+        run: python hledac_ffi.py --seznam hvezdy_ffi.txt --dil ${{ matrix.dil }} --dilu 8 ${{ inputs.vlozit && '--vlozit' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vysledky-${{ matrix.dil }}
+          path: vysledky_ffi
+
+  souhrn:
+    needs: hledej
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ukladani
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: seznam
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: vysledky-*
+          path: /tmp/dily
+      - name: Slouceni
+        run: |
+          DEST=vysledky_ffi
+          if [ "${{ inputs.vlozit }}" = "true" ]; then DEST=vysledky_ffi_test; fi
+          if [ "$DEST" != "vysledky_ffi" ]; then rm -rf vysledky_ffi; fi
+          mkdir -p vysledky_ffi/json
+          for d in /tmp/dily/*; do cp -r $d/* vysledky_ffi/ 2>/dev/null || true; done
+          python souhrn_ffi.py
+          if [ "$DEST" != "vysledky_ffi" ]; then rm -rf $DEST && mv vysledky_ffi $DEST; fi
+          echo "DEST=$DEST" >> $GITHUB_ENV
+      - name: Ulozeni
+        run: |
+          git config user.name "hledac-planet"
+          git config user.email "actions@github.com"
+          mkdir -p /tmp/nove && cp -r $DEST hvezdy_ffi.txt /tmp/nove/
+          git fetch -q origin main && git reset -q --hard origin/main
+          rm -rf $DEST && cp -r /tmp/nove/* .
+          git add $DEST hvezdy_ffi.txt
+          git commit -m "Osamocene prechody: $DEST $(date -u +%Y-%m-%d_%H:%M)" || echo "nic"
+          git push

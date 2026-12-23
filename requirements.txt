@@ -2,3 +2,4 @@ lightkurve
 matplotlib
 numpy
 astropy
+wotan
