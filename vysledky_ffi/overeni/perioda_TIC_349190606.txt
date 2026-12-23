@@ -10,8 +10,9 @@ This could mean:
 3. The service doesn't support this protocol
 4. If a 503 was encountered, retry after the suggested delay.
 
-Perioda 9.52587 d, delka 2.88 h, hloubka 1.186 %, sila 314.3
-Liche: 1.183 +- 0.005 %, sude: 1.189 +- 0.005 %  -> rozdil 0.8 sigma
-V pulce obehu: 0.057 +- 0.004 %  (14.7 sigma)
-Odhad velikosti: 21.1 x Zeme (1.88 x Jupiter), hvezda 1.77 Rslunce
-Tvar: kraje maji 70 % hloubky stredu (planeta U ~ 80-100 %, V-tvar dvojhvezdy ~ 30-60 %)
+Bodu po zhusteni: 48215
+Perioda 4.76286 d, delka 6.00 h, hloubka 0.548 %, sila 285.1
+Liche: 0.381 +- 0.003 %, sude: 0.710 +- 0.003 %  -> rozdil 86.8 sigma
+V pulce obehu: 0.033 +- 0.002 %  (17.8 sigma)
+Odhad velikosti: 14.3 x Zeme (1.28 x Jupiter), hvezda 1.77 Rslunce
+Tvar: kraje maji 30 % hloubky stredu (planeta U ~ 80-100 %, V-tvar dvojhvezdy ~ 30-60 %)
