@@ -1,12 +1,72 @@
-=== Overeni TIC 458808688: perioda kolem 1.3497 d ===
+=== Overeni TIC 458808688: perioda kolem 1.3509 d ===
 
 --- ExoFOP ---
+Klice: ['basic_info', 'coordinates', 'tois', 'ctois', 'planet_units', 'planet_parameters', 'stellar_units', 'stellar_parameters', 'stellar_companions_units', 'stellar_companions', 'magnitudes', 'imaging_units', 'imaging', 'spectroscopy_units', 'spectroscopy', 'time_series_units', 'time_series', 'files']
+  basic_info: {"tic_id": "458808688", "star_names": "TIC 458808688, 2MASS J10435539-5601323, APASS 28000191, Gaia DR2 5352885468376838144, Gaia DR3 5352885468376838144, TYC 8618-01842-1, UCAC4 170-051893, WISE J104355.46-560132.3", "confirmed_planets": "", "k2_campaign": "", "tic_contamination_ratio": "0.364813"}
+  coordinates: {"ra": "160.981263658242", "dec": "-56.0256715010864", "galactic_long": "285.7495", "galactic_lat": "2.53259", "ecliptic_long": "197.1254", "ecliptic_lat": "-56.43886", "pm_ra": "58.7375", "pm_ra_error": ".0582746", "pm_dec": "-6.65742", "pm_dec_error": ".0556214"}
+  tois: []
+  ctois: []
+  planet_units: {"epoch": "BJD", "per": "days", "dep_m": "mmag", "dep_p": "ppm", "dur": "hrs", "inc": "deg", "imp": "", "rr": "", "ar": "", "rad": "R_Earth", "mass": "M_Earth", "ins": "Earth flux", "eqt": "K", "dens": "g/cm^3", "sma": "AU", "ecc": "", "arg": "", "time": "BJD", "vsa": "m/s", "snr": ""}
+  planet_parameters: []
+  stellar_units: {"teff": "K", "logg": "", "srad": "R_Sun", "logr": "", "sindex": "", "halpha": "", "vsini": "km/s", "rotper": "days", "met": "", "mass": "M_Sun", "dens": "g/cm^3", "lum": "L_Sun", "otime": "BJD", "rv": "m/s", "dist": "pc", "age": "Gyr", "snr": ""}
+  stellar_parameters: [{"prov": "tic", "prov_title": "TESS Input Catalog Stellar Parameters", "prov_num": "1"}, {"tel": "", "inst": "", "teff": "5906", "teff_e": "130.473", "logg": "4.63047", "logg_e": "0.0774252", "srad": "0.828876", "srad_e": "0.0388844", "logr": "", "logr_e": "", "sindex": "", "sindex_e": "", "halpha": "", "halpha_e": "", "vsini": "", "vsini_e": "", "rotper": "", "rotper_e": "", "met": null, "met_e": null, "mass": "1.07", "mass_e": "0.139599", "dens": 2.64932, "dens_e": 0.551096, "lum": "0.7530914", "lum_e": "0.0297423", "otime": "", "otime_e": "", "rv": "", "rv_e": "", "dist": "179.273", "dist_
+  stellar_companions_units: {"sep": "arcsec", "pa": "E of N (deg)", "filt": "", "dmag": "", "odate": "UT"}
+  stellar_companions: []
+  magnitudes: [{"band": "TESS", "value": "10.9359", "value_e": "0.006", "mnotes": "TIC v8.2", "mdate": "2019-04-15", "muser": "TESS project", "mgroup": "", "mtag": "", "mtabname": "tmag"}, {"band": "B", "value": "12.313", "value_e": "0.269", "mnotes": "TIC v8.2", "mdate": "2019-04-15", "muser": "TESS project", "mgroup": "", "mtag": "", "mtabname": "bmag"}, {"band": "V", "value": "11.637", "value_e": "0.019", "mnotes": "TIC v8.2", "mdate": "2019-04-15", "muser": "TESS project", "mgroup": "", "mtag": "", "mtabname": "vmag"}, {"band": "Gaia", "value": "11.378", "value_e": "0.000558", "mnotes": "TIC v8.2", "mda
+  imaging_units: {"itel": "", "iinst": "", "ifilt": "", "itype": "", "ipix": "arcsec", "ipsf": "arcsec", "icont": "", "idate": "UT"}
+  imaging: []
+  spectroscopy_units: {"stel": "", "sinst": "", "ssres": "R", "swave": "", "ssnr1": "", "ssnr2": "", "sapp": "", "sdate": "UT"}
+  spectroscopy: []
+  time_series_units: {"tstel": "", "tscam": "", "tsfilt": "", "tspix": "arcsec", "tspsf": "arcsec", "tspar": "pixel", "tstcov": "", "tsmag": "", "tsdate": "UT", "tsdur": "m", "tsnum": "", "tstype": ""}
+  time_series: []
+  files: []
 Jmena: None
 RA/Dec: None None
 ExoFOP chyba: float() argument must be a string or a real number, not 'NoneType'
+Z hlavicky dat: RA 160.980811103301 Dec -56.0256428363662 Tmag 10.93589973 Teff 5906.0 polomer 0.82887602 kontaminace (CROWDSAP) 0.87691981
 
 --- Automaticka detekce NASA (SPOC DV) ---
 Pocet DV produktu: 25
+  XML tess2019085221934-s0010-s0010-0000000458808688-00212_dvr.xml
+      <dv:planetCandidate expectedTransitCount="20" modelChiSquare2="11.219953" modelChiSquareDof2="16" modelChiSquareGof="1082.2509" modelChiSquareGofDof="1798" observedTransitCount="17" planetNumber="1" suspectedEclipsingBinary="false" chiSquare2="29.420633" chiSquareDof2="29.861696" chiSquareGof="1716.
+      <dv:modelParameter fitted="false" name="transitDepthPpm" uncertainty="114.48653" value="1261.0659642010378"/>
+      <dv:modelParameter fitted="false" name="planetRadiusEarthRadii" uncertainty="0.87385124" value="2.7746885523177642"/>
+      <dv:allTransitsFit type="ALL" fullConvergence="true" limbDarkeningModelName="claret_tess_nonlinear_limb_darkening_model" modelChiSquare="6753.676" modelDegreesOfFreedom="7988.0386" modelFitSnr="10.944025" planetNumber="1" transitModelName="mandel-agol_geometric_transit_model">
+      <dv:planetResults detrendFilterLength="514" planetNumber="1">
+      <dv:ghostDiagnosticResults>
+      <dv:bootstrapResults bootstrapThresholdForDesiredPfa="8.017033" mesMean="0.20244052" mesStd="1.1011077" significance="3.5878238580850873E-22" transitCount="20.0">
+  XML tess2019085221934-s0010-s0010-0000000458808688-00446_dvr.xml
+      <dv:planetCandidate expectedTransitCount="20" modelChiSquare2="10.83496" modelChiSquareDof2="16" modelChiSquareGof="1452.4453" modelChiSquareGofDof="2420" observedTransitCount="17" planetNumber="1" suspectedEclipsingBinary="false" chiSquare2="35.018158" chiSquareDof2="58.985893" chiSquareGof="1731.1
+      <dv:modelParameter fitted="false" name="transitDepthPpm" uncertainty="105.975204" value="2069.3442966577977"/>
+      <dv:modelParameter fitted="false" name="planetRadiusEarthRadii" uncertainty="5.882064" value="6.274855031051729"/>
+      <dv:allTransitsFit type="ALL" fullConvergence="true" limbDarkeningModelName="claret_tess_nonlinear_limb_darkening_model" modelChiSquare="6817.639" modelDegreesOfFreedom="8134.646" modelFitSnr="23.072395" planetNumber="1" transitModelName="mandel-agol_geometric_transit_model">
+      <dv:planetResults detrendFilterLength="696" planetNumber="1">
+      <dv:ghostDiagnosticResults>
+      <dv:bootstrapResults bootstrapThresholdForDesiredPfa="6.290301" mesMean="-0.3140245" mesStd="0.92872614" significance="3.1936531955639537E-49" transitCount="20.0">
+  XML tess2023069204038-s0063-s0063-0000000458808688-00712_dvr.xml
+      <dv:planetCandidate expectedTransitCount="20" modelChiSquare2="21.016014" modelChiSquareDof2="19" modelChiSquareGof="1612.2275" modelChiSquareGofDof="2671" observedTransitCount="20" planetNumber="1" suspectedEclipsingBinary="false" chiSquare2="38.23569" chiSquareDof2="53.58006" chiSquareGof="1384.18
+      <dv:modelParameter fitted="false" name="transitDepthPpm" uncertainty="99.97572" value="1786.2542468529252"/>
+      <dv:modelParameter fitted="false" name="planetRadiusEarthRadii" uncertainty="5.129955" value="5.77878122529762"/>
+      <dv:allTransitsFit type="ALL" fullConvergence="true" limbDarkeningModelName="claret_tess_nonlinear_limb_darkening_model" modelChiSquare="6949.205" modelDegreesOfFreedom="8217.582" modelFitSnr="22.501009" planetNumber="1" transitModelName="mandel-agol_geometric_transit_model">
+      <dv:planetResults detrendFilterLength="664" planetNumber="1">
+      <dv:ghostDiagnosticResults>
+      <dv:bootstrapResults bootstrapThresholdForDesiredPfa="7.410467" mesMean="-0.32546198" mesStd="1.0900035" significance="8.601307865943915E-27" transitCount="20.0">
+  XML tess2023096143437-s0064-s0064-0000000458808688-00720_dvr.xml
+      <dv:planetCandidate expectedTransitCount="20" modelChiSquare2="9.710309" modelChiSquareDof2="19" modelChiSquareGof="1766.0665" modelChiSquareGofDof="3110" observedTransitCount="20" planetNumber="1" suspectedEclipsingBinary="false" chiSquare2="28.217726" chiSquareDof2="89.22168" chiSquareGof="1387.81
+      <dv:modelParameter fitted="false" name="transitDepthPpm" uncertainty="85.028915" value="2429.198612187422"/>
+      <dv:modelParameter fitted="false" name="planetRadiusEarthRadii" uncertainty="4.666534" value="6.785367815426117"/>
+      <dv:allTransitsFit type="ALL" fullConvergence="true" limbDarkeningModelName="claret_tess_nonlinear_limb_darkening_model" modelChiSquare="9074.638" modelDegreesOfFreedom="10907.255" modelFitSnr="34.285034" planetNumber="1" transitModelName="mandel-agol_geometric_transit_model">
+      <dv:planetResults detrendFilterLength="774" planetNumber="1">
+      <dv:ghostDiagnosticResults>
+      <dv:bootstrapResults bootstrapThresholdForDesiredPfa="7.548826" mesMean="-0.20957692" mesStd="1.0913526" significance="1.6769815813068326E-44" transitCount="20.0">
+  XML tess2018206190142-s0001-s0065-0000000458808688-00728_dvr.xml
+      <dv:planetCandidate expectedTransitCount="1110" modelChiSquare2="59.90413" modelChiSquareDof2="56" modelChiSquareGof="987.79584" modelChiSquareGofDof="1661" observedTransitCount="57" planetNumber="1" suspectedEclipsingBinary="false" chiSquare2="180.9413" chiSquareDof2="253.06184" chiSquareGof="1037.
+      <dv:modelParameter fitted="false" name="transitDepthPpm" uncertainty="116.16115" value="1927.1911006321388"/>
+      <dv:modelParameter fitted="false" name="planetRadiusEarthRadii" uncertainty="0.32650143" value="4.541537390573515"/>
+      <dv:allTransitsFit type="ALL" fullConvergence="true" limbDarkeningModelName="claret_tess_nonlinear_limb_darkening_model" modelChiSquare="4961.1353" modelDegreesOfFreedom="5894.9995" modelFitSnr="42.079628" planetNumber="1" transitModelName="mandel-agol_geometric_transit_model">
+      <dv:planetResults detrendFilterLength="142" planetNumber="1">
+      <dv:ghostDiagnosticResults>
+      <dv:bootstrapResults bootstrapThresholdForDesiredPfa="7.402699" mesMean="0.09210411" mesStd="1.0300367" significance="4.7205544410062814E-101" transitCount="1110.0">
    tess2019085221934-s0010-s0010-0000000458808688-00212_dvr.pdf
    tess2019085221934-s0010-s0010-0000000458808688-00212_dvr.xml
    tess2019085221934-s0010-s0010-0000000458808688-00446_dvr.pdf
@@ -19,14 +79,40 @@ Pocet DV produktu: 25
    tess2019085221934-s0010-s0010-0000000458808688-00446_dvt.fits
 
 --- SIMBAD (znama promenna nebo dvojhvezda v okoli 1') ---
+SIMBAD chyba: Unable to access the capabilities endpoint at:
+- https://simbad.cds.unistra.fr/simbad/sim-tap/capabilities: 404 Not Found
+- https://simbad.cds.unistra.fr/simbad/capabilities: 404 Not Found
+
+This could mean:
+1. The service URL is incorrect
+2. The service is temporarily unavailable
+3. The service doesn't support this protocol
+4. If a 503 was encountered, retry after the suggested delay.
+
 
 --- Gaia: sousedni hvezdy do 63" (3 pixely TESSu) ---
+   G=11.38  vzdalenost=0.9"  rozdil=+0.00 mag  RUWE=0.83
+   G=12.86  vzdalenost=47.1"  rozdil=+1.48 mag  RUWE=1.04
+   G=12.89  vzdalenost=56.2"  rozdil=+1.52 mag  RUWE=1.17
+   G=14.44  vzdalenost=63.0"  rozdil=+3.06 mag  RUWE=0.99
+   G=15.69  vzdalenost=48.1"  rozdil=+4.31 mag  RUWE=0.98
+   G=15.88  vzdalenost=57.9"  rozdil=+4.51 mag  RUWE=1.00
+   G=16.08  vzdalenost=20.2"  rozdil=+4.70 mag  RUWE=1.16
+   G=16.14  vzdalenost=26.1"  rozdil=+4.76 mag  RUWE=1.09
+   G=16.17  vzdalenost=25.7"  rozdil=+4.79 mag  RUWE=1.00
+   G=16.31  vzdalenost=60.7"  rozdil=+4.93 mag  RUWE=0.99
+   G=16.38  vzdalenost=51.8"  rozdil=+5.01 mag  RUWE=1.02
+   G=16.75  vzdalenost=36.8"  rozdil=+5.37 mag  RUWE=0.93
+   G=16.78  vzdalenost=44.9"  rozdil=+5.41 mag  RUWE=0.99
+   G=16.83  vzdalenost=35.0"  rozdil=+5.45 mag  RUWE=0.98
+   G=16.88  vzdalenost=59.4"  rozdil=+5.50 mag  RUWE=1.04
 
 --- Hloubka prechodu v jednotlivych sektorech ---
-Zpresneno: perioda 1.350913 d, T0 1570.8874 (BTJD), delka 2.66 h, hloubka 0.165 %, sila 52.5
+Zpresneno: perioda 1.350905 d, T0 1570.8964 (BTJD), delka 2.66 h, hloubka 0.164 %, sila 52.5
 Pocet sektoru s daty: 3
-Sektor 10: hloubka 0.249 +- 0.008 %  (bodu v prechodu: 683)
-Sektor 63: hloubka 0.202 +- 0.007 %  (bodu v prechodu: 781)
-Sektor 64: hloubka 0.252 +- 0.007 %  (bodu v prechodu: 754)
+Sektor 10: hloubka 0.241 +- 0.008 %  (bodu v prechodu: 693)
+Sektor 63: hloubka 0.201 +- 0.007 %  (bodu v prechodu: 782)
+Sektor 64: hloubka 0.252 +- 0.007 %  (bodu v prechodu: 756)
+Odhad velikosti objektu: 1.9 x Zeme (hvezda 0.83 x Slunce)
 
 Hotovo.
