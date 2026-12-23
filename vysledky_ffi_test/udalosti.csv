@@ -1,53 +1,42 @@
 tic,cas_btjd,sektor,hloubka_procent,delka_h,snr,snr_lokalni,sektoru_dat,zdroj,podobne_poklesy,hodnoceni
-229607607,1916.507,22,0.957,6.5,49.6,25.2,39,QLP,,KANDIDAT - prohlednout graf
-236773012,2587.723,47,0.268,6.5,19.1,11.5,38,QLP,3292.15;1915.46;3464.02;3506.08,KANDIDAT - prohlednout graf
-219758701,3532.04,81,0.489,13,14.3,0,39,QLP,,KANDIDAT - prohlednout graf
-236762887,2853.519,57,0.201,13,12.3,13.8,38,QLP,,KANDIDAT - prohlednout graf
-229740239,3518.455,81,0.52,2,11.3,11.1,40,QLP,,KANDIDAT - prohlednout graf
-219758701,3518.602,81,0.603,2,9.0,6.3,39,QLP,,KANDIDAT - prohlednout graf
-229607607,2441.99,41,0.314,4.5,9.0,8.8,39,QLP,,KANDIDAT - prohlednout graf
-233234772,2630.48,48,0.332,4.5,8.8,9.1,39,QLP,3610.67;1761.87,KANDIDAT - prohlednout graf
-233690355,2445.365,41,0.298,4.5,7.5,6.2,38,QLP,2927.12;2822.97;3292.05;2913.58,KANDIDAT - prohlednout graf
-229740239,2029.386,26,3.738,2,123.2,136.5,40,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
-219799303,2029.393,26,4.491,2,109.1,132.4,40,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
-236773012,2029.386,26,3.712,2,90.1,86.8,38,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
-229713272,2029.399,26,3.814,2,89.1,122.7,40,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
-236762887,2029.386,26,4.554,2,86.4,133.4,38,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
-233096374,2029.365,26,3.122,3,72.9,81.4,31,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
-219758701,2029.324,26,3.144,3,68.6,77.1,39,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
-233690355,2029.372,26,3.623,2,65.5,60.2,38,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
-229607607,2029.386,26,3.868,2,63.3,52.7,39,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
-233234772,2029.344,26,3.364,3,60.4,60.4,39,QLP,3313.34,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
-229701918,2029.372,26,3.826,2,59.7,61.9,39,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
-219883646,2029.393,26,3.395,2,57.8,57.6,40,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
-233234772,3313.344,74,2.286,3,15.9,5.5,39,QLP,2029.34,v okoli je velky sum
-236773012,3292.152,73,0.252,9,14.2,4.0,38,QLP,2587.72;1915.46;3464.02;2821.40;3585.11;3506.08,v okoli je velky sum; soucasne u 4 dalsich hvezd (chyba dalekohledu)
-229713272,2758.469,53,0.081,13,13.1,3.4,40,QLP,1749.31,v okoli je velky sum
-229701918,3292.119,73,0.325,13,12.6,8.9,39,QLP,3500.70;2913.85;2927.35,soucasne u 4 dalsich hvezd (chyba dalekohledu)
-233690355,3598.136,84,1.081,2,11.8,3.6,38,QLP,3585.19,v okoli je velky sum
-229607607,2851.669,56,0.273,13,11.5,4.2,39,QLP,2836.82,v okoli je velky sum
-236773012,1915.459,22,0.253,4.5,11.1,4.9,38,QLP,2587.72;3292.15;2821.40;3585.11;3506.08,v okoli je velky sum
-229607607,2836.819,56,0.261,13,11.0,3.5,39,QLP,2851.67;2941.70,v okoli je velky sum
-229713272,2024.483,26,0.472,2,11.0,12.5,40,QLP,,v okoli jsou dalsi podobne poklesy (hlucny usek)
-219758701,2586.49,47,0.206,13,10.8,19.9,39,QLP,2669.47;2640.57;3290.82;2431.07;2940.44,jen na jedne strane (schod v datech?)
-233234772,3313.49,74,1.547,3,10.7,4.2,39,QLP,3327.34;3327.12,v okoli je velky sum
-229701918,2709.49,51,0.69,4.5,10.2,3.0,39,QLP,3302.82;3655.70,v okoli je velky sum
-219799303,2940.39,60,0.218,13,9.8,5.2,40,QLP,3616.64;2669.07;3655.32,v okoli je velky sum
-219883646,3372.504,76,1.082,2,9.1,7.5,40,QLP,3386.89,v okoli jsou dalsi podobne poklesy (hlucny usek)
-229701918,2710.459,51,0.592,4.5,8.8,3.1,39,QLP,3302.82;3655.70,v okoli je velky sum
-236773012,3464.019,79,0.213,13,8.8,3.1,38,QLP,2587.72;3292.15;3291.75;2941.42;3585.11,v okoli je velky sum
-236773012,3291.752,73,0.151,9,8.5,2.6,38,QLP,3464.02;2941.42;2821.40;3585.11,v okoli je velky sum; soucasne u 4 dalsich hvezd (chyba dalekohledu)
-236773012,2941.419,60,0.139,13,8.4,2.6,38,QLP,3464.02;3291.75;3585.11,v okoli je velky sum; soucasne u 2 dalsich hvezd (chyba dalekohledu)
-233234772,3313.212,74,1.247,2,8.2,3.1,39,QLP,3327.34;3327.12,v okoli je velky sum
-236762887,3485.927,80,0.454,3,8.2,5.7,38,QLP,3537.51,v okoli je velky sum
-219758701,2669.474,50,0.135,9,8.1,4.5,39,QLP,2586.49;2640.57;3290.82;2940.44,v okoli je velky sum
-229713272,3292.069,73,0.216,13,8.1,8.6,40,QLP,,soucasne u 4 dalsich hvezd (chyba dalekohledu)
-219799303,1774.928,17,0.129,6.5,8.0,4.2,40,QLP,3616.64;2669.07;2889.29;3655.32,v okoli je velky sum
-229701918,3302.823,73,0.491,3,7.9,1.1,39,QLP,2709.49;2710.46;3610.89;3610.77,v okoli je velky sum
-229701918,3610.886,85,0.706,2,7.8,6.0,39,QLP,3302.82,v okoli je velky sum
-219758701,2640.574,49,0.146,9,7.7,4.6,39,QLP,2586.49;2669.47;3290.82;2431.07;2940.44,v okoli je velky sum
-219799303,3616.64,85,0.206,13,7.7,5.2,40,QLP,2940.39;1774.93;2669.07;3655.32,v okoli je velky sum
-229713272,2023.83,26,0.328,2,7.7,6.4,40,QLP,,v okoli jsou dalsi podobne poklesy (hlucny usek)
-229701918,3500.702,80,0.289,9,7.6,3.6,39,QLP,3292.12;2913.85;2927.35,v okoli je velky sum
-219799303,2669.074,50,0.142,9,7.5,3.5,40,QLP,2940.39;1774.93;3616.64;2889.29;3655.32,v okoli je velky sum
-219883646,3386.893,76,0.892,2,7.5,5.3,40,QLP,3372.50;3372.59;3372.37,v okoli je velky sum
+236773012,2602.271,47,0.326,4.5,13.7,16.1,38,QLP,3463.92,KANDIDAT - prohlednout graf
+229713272,2024.483,26,0.472,2,12.9,14.4,40,QLP,,KANDIDAT - prohlednout graf
+229713272,2758.302,53,0.29,4.5,12.4,10.1,40,QLP,3492.50,KANDIDAT - prohlednout graf
+233690355,2596.99,47,0.343,4.5,12.3,8.3,38,QLP,2927.13;2913.58;3437.08,KANDIDAT - prohlednout graf
+236762887,2853.519,57,0.201,13,12.3,13.8,38,QLP,2913.00;1787.19,KANDIDAT - prohlednout graf
+229701918,3302.681,73,0.487,6.5,11.4,0,39,QLP,3292.12,KANDIDAT - prohlednout graf
+229740239,3534.677,82,0.342,2,10.5,9.8,40,QLP,,KANDIDAT - prohlednout graf
+233234772,2641.508,49,0.298,6.5,10.1,11.7,39,QLP,3301.94,KANDIDAT - prohlednout graf
+236762887,3637.869,86,0.409,13,8.5,0,38,QLP,,KANDIDAT - prohlednout graf
+236762887,3485.941,80,0.545,2,8.2,7.0,38,QLP,3651.16;3542.71,KANDIDAT - prohlednout graf
+229740239,2029.386,26,3.738,2,122.5,136.5,40,QLP,3610.83,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
+229713272,2029.399,26,3.814,2,104.4,122.7,40,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
+219799303,2029.393,26,4.491,2,92.3,132.4,40,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
+236773012,2029.386,26,3.712,2,91.1,86.8,38,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
+236762887,2029.386,26,4.554,2,90.7,133.4,38,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
+233234772,2029.344,26,3.364,3,78.5,60.4,39,QLP,3313.35,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
+233096374,2029.372,26,3.924,2,67.1,75.0,31,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
+229701918,2029.372,26,3.826,2,67.0,61.9,39,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
+219758701,2029.365,26,3.87,2,66.0,72.6,39,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
+233690355,2029.372,26,3.623,2,62.9,60.2,38,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
+229607607,2029.386,26,3.868,2,60.7,52.7,39,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
+219883646,2029.393,26,3.395,2,53.7,57.6,40,QLP,,par uletlych bodu; soucasne u 11 dalsich hvezd (chyba dalekohledu)
+229740239,3610.83,85,3.27,2,28.3,50.8,40,QLP,2029.39,prilis hluboky (spis dvojhvezda); soucasne u 2 dalsich hvezd (chyba dalekohledu)
+233234772,3313.351,74,2.4,2,15.8,6.7,39,QLP,2029.34,v okoli jsou dalsi podobne poklesy (hlucny usek)
+229607607,2586.452,47,0.232,9,13.5,15.4,39,QLP,2941.70,jen na jedne strane (schod v datech?)
+229701918,3292.119,73,0.325,13,12.7,8.9,39,QLP,3302.68,soucasne u 3 dalsich hvezd (chyba dalekohledu)
+229713272,3292.069,73,0.216,13,11.4,8.6,40,QLP,,soucasne u 3 dalsich hvezd (chyba dalekohledu)
+233234772,3313.476,74,1.602,2,10.5,4.0,39,QLP,3327.37;3327.12,v okoli je velky sum
+219799303,2940.324,60,0.233,9,9.3,5.3,40,QLP,3655.26;2889.14;2669.17,v okoli je velky sum
+219883646,3372.504,76,1.082,2,9.2,7.0,40,QLP,3386.89,v okoli jsou dalsi podobne poklesy (hlucny usek)
+236773012,2941.419,60,0.139,13,9.0,2.8,38,QLP,3585.11;2939.76;2657.51,v okoli je velky sum; soucasne u 2 dalsich hvezd (chyba dalekohledu)
+219883646,3517.345,81,0.636,3,8.8,3.9,40,QLP,3386.89,v okoli je velky sum
+219758701,3531.907,81,0.572,2,8.6,3.4,39,QLP,,v okoli je velky sum
+236773012,3292.119,73,0.242,13,8.4,4.7,38,QLP,3463.92;3585.11;2939.76,v okoli je velky sum; soucasne u 3 dalsich hvezd (chyba dalekohledu)
+233234772,3313.212,74,1.247,2,8.2,3.1,39,QLP,3327.37;3327.12,v okoli je velky sum
+229701918,2941.569,60,0.141,13,8.0,2.9,39,QLP,,v okoli je velky sum; soucasne u 2 dalsich hvezd (chyba dalekohledu)
+219799303,3616.615,85,0.308,3,7.8,4.6,40,QLP,3508.78;3291.97;2669.17,v okoli je velky sum
+219883646,3386.893,76,0.892,2,7.6,5.3,40,QLP,3517.34;3372.50,v okoli je velky sum
+229701918,3610.886,85,0.706,2,7.6,6.0,39,QLP,2709.47;2710.47,v okoli je velky sum; soucasne u 2 dalsich hvezd (chyba dalekohledu)
+233690355,2927.125,59,0.271,6.5,7.6,5.0,38,QLP,2596.99;2913.58;3437.08,v okoli je velky sum
+236762887,3651.164,86,0.803,2,7.6,3.3,38,QLP,3485.94,v okoli je velky sum
