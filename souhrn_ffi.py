@@ -71,7 +71,10 @@ for r in vysledky:
         if v:
             pixely = v.get("verdikt", "")
             if hodn == "KANDIDAT":
-                hodn = "NADEJNY - pokles je na hvezde" if v.get("na_hvezde") else "vyrazen kontrolou pixelu"
+                if pixely == "kontrola neprobehla":
+                    hodn = "KANDIDAT (kontrola pixelu selhala - prohlednout rucne)"
+                else:
+                    hodn = "NADEJNY - pokles je na hvezde" if v.get("na_hvezde") else "vyrazen kontrolou pixelu"
         radky.append(dict(
             tic=r["tic"], cas_btjd=round(u["cas"], 3), sektor=u["sektor"],
             hloubka_procent=round(u["hloubka"] * 100, 3), delka_h=u["delka_h"],
