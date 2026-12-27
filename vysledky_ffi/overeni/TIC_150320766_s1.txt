@@ -1,0 +1,68 @@
+=== Overeni TIC 150320766: pokles v case 1329.0 BTJD, delka ~4.5 h, sektor 1 ===
+
+--- ExoFOP ---
+  basic_info: {"tic_id": "150320766", "star_names": "TIC 150320766, 2MASS J06222071-6323032, APASS 29869662, Gaia DR2 5477313832007876480, Gaia DR3 5477313832007876480, UCAC4 134-007839, WISE J062220.72-632302.8", "confirmed_planets": "", "k2_campaign": "", "tic_contamination_ratio": "0.004052"}
+  coordinates: {"ra": "95.586360019340503", "dec": "-63.384061265680799", "galactic_long": "272.9349", "galactic_lat": "-27.26727", "ecliptic_long": "129.2068", "ecliptic_lat": "-86.04394", "pm_ra": "8.74503", "pm_ra_error": ".0403114", "pm_dec": "44.3734", "pm_dec_error": ".0403141"}
+  tois: []
+  ctois: []
+  planet_units: {"epoch": "BJD", "per": "days", "dep_m": "mmag", "dep_p": "ppm", "dur": "hrs", "inc": "deg", "imp": "", "rr": "", "ar": "", "rad": "R_Earth", "mass": "M_Earth", "ins": "Earth flux", "eqt": "K", "dens": "g/cm^3", "sma": "AU", "ecc": "", "arg": "", "time": "BJD", "vsa": "m/s", "snr": ""}
+  planet_parameters: []
+  stellar_units: {"teff": "K", "logg": "", "srad": "R_Sun", "logr": "", "sindex": "", "halpha": "", "vsini": "km/s", "rotper": "days", "met": "", "mass": "M_Sun", "dens": "g/cm^3", "lum": "L_Sun", "otime": "BJD", "rv": "m/s", "dist": "pc", "age": "Gyr", "snr": ""}
+  stellar_parameters: [{"prov": "tic", "prov_title": "TESS Input Catalog Stellar Parameters", "prov_num": "1"}, {"tel": "", "inst": "", "teff": "5591.39", "teff_e": "128.581", "logg": "4.48992", "logg_e": "0.0819511", "srad": "0.937324", "srad_e": "0.0521105", "logr": "", "logr_e": "", "sindex": "", "sindex_e": "", "halpha": "", "halpha_e": "", "vsini": "", "vsini_e": "", "rotper": "", "rotper_e": "", "met": "0.155518", "met_e": "0.1", "mass": "0.99", "mass_e": "0.126675", "dens": 1.69506, "dens_e": 0.391516, "lum": 
+  stellar_companions_units: {"sep": "arcsec", "pa": "E of N (deg)", "filt": "", "dmag": "", "odate": "UT"}
+  stellar_companions: []
+  magnitudes: [{"band": "TESS", "value": "12.2242", "value_e": "0.006", "mnotes": "TIC v8.2", "mdate": "2019-04-15", "muser": "TESS project", "mgroup": "", "mtag": "", "mtabname": "tmag"}, {"band": "B", "value": "13.557", "value_e": "0.048", "mnotes": "TIC v8.2", "mdate": "2019-04-15", "muser": "TESS project", "mgroup": "", "mtag": "", "mtabname": "bmag"}, {"band": "V", "value": "12.808", "value_e": "0.08", "mnotes": "TIC v8.2", "mdate": "2019-04-15", "muser": "TESS project", "mgroup": "", "mtag": "", "mtabna
+  imaging_units: {"itel": "", "iinst": "", "ifilt": "", "itype": "", "ipix": "arcsec", "ipsf": "arcsec", "icont": "", "idate": "UT"}
+  imaging: []
+  spectroscopy_units: {"stel": "", "sinst": "", "ssres": "R", "swave": "", "ssnr1": "", "ssnr2": "", "sapp": "", "sdate": "UT"}
+  spectroscopy: []
+  time_series_units: {"tstel": "", "tscam": "", "tsfilt": "", "tspix": "arcsec", "tspsf": "arcsec", "tspar": "pixel", "tstcov": "", "tsmag": "", "tsdate": "UT", "tsdur": "m", "tsnum": "", "tstype": ""}
+  time_series: []
+  files: []
+ExoFOP chyba: float() argument must be a string or a real number, not 'NoneType'
+TIC: {'Tmag': '12.2242', 'Teff': '5591.39', 'rad': '0.937324', 'mass': '0.99', 'd': '335.253', 'contratio': '0.004051675', 'lumclass': 'DWARF'}
+RA/Dec: 95.5862759751308 -63.3842523177911
+
+--- Gaia: hvezdy do 120" ---
+   G=12.68  vzdalenost=  0.7"  rozdil=+0.00 mag  RUWE=0.98  -> aby zpusobila pokles, musela by zeslabnout o 1 %
+   G=18.68  vzdalenost= 44.0"  rozdil=+5.99 mag  RUWE=0.97  -> aby zpusobila pokles, musela by zeslabnout o 192 %
+   G=18.46  vzdalenost= 45.4"  rozdil=+5.78 mag  RUWE=1.01  -> aby zpusobila pokles, musela by zeslabnout o 158 %
+   G=17.86  vzdalenost= 57.3"  rozdil=+5.18 mag  RUWE=1.08  -> aby zpusobila pokles, musela by zeslabnout o 91 %
+   G=18.36  vzdalenost= 59.8"  rozdil=+5.67 mag  RUWE=1.00  -> aby zpusobila pokles, musela by zeslabnout o 143 %
+   G=17.88  vzdalenost= 64.2"  rozdil=+5.19 mag  RUWE=0.96  -> aby zpusobila pokles, musela by zeslabnout o 92 %
+   G=18.01  vzdalenost= 65.1"  rozdil=+5.33 mag  RUWE=0.99  -> aby zpusobila pokles, musela by zeslabnout o 104 %
+   G=18.68  vzdalenost= 66.4"  rozdil=+6.00 mag  RUWE=1.01  -> aby zpusobila pokles, musela by zeslabnout o 193 %
+   G=16.16  vzdalenost= 70.0"  rozdil=+3.47 mag  RUWE=1.03  -> aby zpusobila pokles, musela by zeslabnout o 19 %
+   G=18.06  vzdalenost= 80.4"  rozdil=+5.37 mag  RUWE=0.97  -> aby zpusobila pokles, musela by zeslabnout o 109 %
+   G=18.77  vzdalenost= 88.5"  rozdil=+6.09 mag  RUWE=0.99  -> aby zpusobila pokles, musela by zeslabnout o 210 %
+   G=13.11  vzdalenost= 93.2"  rozdil=+0.43 mag  RUWE=0.95  -> aby zpusobila pokles, musela by zeslabnout o 1 %
+   G=18.94  vzdalenost=104.2"  rozdil=+6.25 mag  RUWE=0.95  -> aby zpusobila pokles, musela by zeslabnout o 244 %
+   G=17.16  vzdalenost=106.2"  rozdil=+4.48 mag  RUWE=1.00  -> aby zpusobila pokles, musela by zeslabnout o 48 %
+   G=13.46  vzdalenost=107.0"  rozdil=+0.77 mag  RUWE=1.04  -> aby zpusobila pokles, musela by zeslabnout o 2 %
+   G=18.24  vzdalenost=108.9"  rozdil=+5.55 mag  RUWE=1.04  -> aby zpusobila pokles, musela by zeslabnout o 128 %
+   G=18.53  vzdalenost=109.9"  rozdil=+5.85 mag  RUWE=0.99  -> aby zpusobila pokles, musela by zeslabnout o 168 %
+   G=17.77  vzdalenost=112.8"  rozdil=+5.09 mag  RUWE=1.02  -> aby zpusobila pokles, musela by zeslabnout o 83 %
+   G=14.28  vzdalenost=119.9"  rozdil=+1.59 mag  RUWE=1.64  -> aby zpusobila pokles, musela by zeslabnout o 3 %
+
+--- Pixely snimku (TESScut) ---
+Snimku behem poklesu: 8, v okoli: 48
+Hvezda na pixelu x=6.58, y=6.15; nejjasnejsi pixel x=1, y=3
+Tezisko ubytku svetla: x=6.94, y=7.19 -> posun od hvezdy 23.0" (1 pixel = 21")
+Nejvyznamnejsi pixel v rozdilu: (np.int64(5), np.int64(10)) vyznam 2.9 sigma
+Hloubka ve vlastni aperture: -0.03 %
+   pixel (-1,-1): pokles -0.43 %, podil svetla 6 % apertury
+   pixel (+0,-1): pokles -0.41 %, podil svetla 8 % apertury
+   pixel (+1,-1): pokles -0.38 %, podil svetla 2 % apertury
+   pixel (-1,+0): pokles -0.09 %, podil svetla 27 % apertury
+   pixel (+0,+0): pokles 0.11 %, podil svetla 53 % apertury
+   pixel (+1,+0): pokles 0.03 %, podil svetla 4 % apertury
+   pixel (-1,+1): pokles -0.14 %, podil svetla 12 % apertury
+   pixel (+0,+1): pokles -0.08 %, podil svetla 20 % apertury
+   pixel (+1,+1): pokles -0.62 %, podil svetla 2 % apertury
+
+--- Nezavisle zpracovani (TESS-SPOC) ---
+TESS-SPOC hloubka: -0.052 +- 0.031 %  (bodu behem: 8)
+
+VERDIKT: v aperture jen -0.03 % misto 1.40 %; v pixelu s hvezdou pokles 0.11 % vs. apertura -0.03 % (svetlo ubyva jinde); teziste ubytku 23" od hvezdy
+
+Hotovo.

@@ -1,0 +1,51 @@
+=== Overeni TIC 167601698: pokles v case 2183.44 BTJD, delka ~13.0 h, sektor 32 ===
+
+--- ExoFOP ---
+  basic_info: {"tic_id": "167601698", "star_names": "TIC 167601698, 2MASS J06481725-6312166, APASS 29886910, Gaia DR2 5286449329367350784, Gaia DR3 5286449329367350784, TYC 8899-01112-1, UCAC4 134-008809, WISE J064817.26-631216.6", "confirmed_planets": "", "k2_campaign": "", "tic_contamination_ratio": "0.013396"}
+  coordinates: {"ra": "102.071885344599", "dec": "-63.204608410472296", "galactic_long": "273.2733", "galactic_lat": "-24.36424", "ecliptic_long": "152.3496", "ecliptic_lat": "-83.89004", "pm_ra": "-4.77979", "pm_ra_error": ".0406825", "pm_dec": "5.01265", "pm_dec_error": ".0416572"}
+  tois: []
+  ctois: []
+  planet_units: {"epoch": "BJD", "per": "days", "dep_m": "mmag", "dep_p": "ppm", "dur": "hrs", "inc": "deg", "imp": "", "rr": "", "ar": "", "rad": "R_Earth", "mass": "M_Earth", "ins": "Earth flux", "eqt": "K", "dens": "g/cm^3", "sma": "AU", "ecc": "", "arg": "", "time": "BJD", "vsa": "m/s", "snr": ""}
+  planet_parameters: []
+  stellar_units: {"teff": "K", "logg": "", "srad": "R_Sun", "logr": "", "sindex": "", "halpha": "", "vsini": "km/s", "rotper": "days", "met": "", "mass": "M_Sun", "dens": "g/cm^3", "lum": "L_Sun", "otime": "BJD", "rv": "m/s", "dist": "pc", "age": "Gyr", "snr": ""}
+  stellar_parameters: [{"prov": "tic", "prov_title": "TESS Input Catalog Stellar Parameters", "prov_num": "1"}, {"tel": "", "inst": "", "teff": "6319.86", "teff_e": "130.642", "logg": "3.87719", "logg_e": "0.0934926", "srad": "2.13253", "srad_e": "0.111382", "logr": "", "logr_e": "", "sindex": "", "sindex_e": "", "halpha": "", "halpha_e": "", "vsini": "", "vsini_e": "", "rotper": "", "rotper_e": "", "met": "-0.481924", "met_e": "0.1", "mass": "1.25", "mass_e": "0.196755", "dens": 0.181738, "dens_e": 0.046061, "lum": 
+  stellar_companions_units: {"sep": "arcsec", "pa": "E of N (deg)", "filt": "", "dmag": "", "odate": "UT"}
+  stellar_companions: []
+  magnitudes: [{"band": "TESS", "value": "12.114", "value_e": "0.006", "mnotes": "TIC v8.2", "mdate": "2019-04-15", "muser": "TESS project", "mgroup": "", "mtag": "", "mtabname": "tmag"}, {"band": "B", "value": "12.603", "value_e": "0.391", "mnotes": "TIC v8.2", "mdate": "2019-04-15", "muser": "TESS project", "mgroup": "", "mtag": "", "mtabname": "bmag"}, {"band": "V", "value": "12.688", "value_e": "0.042", "mnotes": "TIC v8.2", "mdate": "2019-04-15", "muser": "TESS project", "mgroup": "", "mtag": "", "mtabna
+  imaging_units: {"itel": "", "iinst": "", "ifilt": "", "itype": "", "ipix": "arcsec", "ipsf": "arcsec", "icont": "", "idate": "UT"}
+  imaging: []
+  spectroscopy_units: {"stel": "", "sinst": "", "ssres": "R", "swave": "", "ssnr1": "", "ssnr2": "", "sapp": "", "sdate": "UT"}
+  spectroscopy: []
+  time_series_units: {"tstel": "", "tscam": "", "tsfilt": "", "tspix": "arcsec", "tspsf": "arcsec", "tspar": "pixel", "tstcov": "", "tsmag": "", "tsdate": "UT", "tsdur": "m", "tsnum": "", "tstype": ""}
+  time_series: []
+  files: []
+ExoFOP chyba: float() argument must be a string or a real number, not 'NoneType'
+TIC: {'Tmag': '12.114', 'Teff': '6319.86', 'rad': '2.13253', 'mass': '1.25', 'd': '828.972', 'contratio': '0.013396482', 'lumclass': 'DWARF'}
+RA/Dec: 102.071930995452 -63.2046299927082
+
+--- Gaia: hvezdy do 120" ---
+Gaia chyba: Error 503:
+Server overloaded: synchronous job rejected due to maximum number of synchronous queued jobs (150) reached. Please, try again later.
+
+--- Pixely snimku (TESScut) ---
+Snimku behem poklesu: 62, v okoli: 144
+Hvezda na pixelu x=6.35, y=6.78; nejjasnejsi pixel x=6, y=7
+Tezisko ubytku svetla: x=5.81, y=6.74 -> posun od hvezdy 11.5" (1 pixel = 21")
+Nejvyznamnejsi pixel v rozdilu: (np.int64(5), np.int64(7)) vyznam 3.7 sigma
+Hloubka ve vlastni aperture: 0.09 %
+   pixel (-1,-1): pokles 0.02 %, podil svetla 4 % apertury
+   pixel (+0,-1): pokles 0.03 %, podil svetla 14 % apertury
+   pixel (+1,-1): pokles -0.01 %, podil svetla 9 % apertury
+   pixel (-1,+0): pokles 0.31 %, podil svetla 6 % apertury
+   pixel (+0,+0): pokles 0.16 %, podil svetla 35 % apertury
+   pixel (+1,+0): pokles 0.07 %, podil svetla 24 % apertury
+   pixel (-1,+1): pokles 0.33 %, podil svetla 2 % apertury
+   pixel (+0,+1): pokles 0.24 %, podil svetla 4 % apertury
+   pixel (+1,+1): pokles -0.21 %, podil svetla 3 % apertury
+
+--- Nezavisle zpracovani (TESS-SPOC) ---
+TESS-SPOC hloubka: 0.096 +- 0.019 %  (bodu behem: 63)
+
+VERDIKT: pokles je na hvezde
+
+Hotovo.
