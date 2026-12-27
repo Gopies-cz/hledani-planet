@@ -1,0 +1,53 @@
+=== Overeni TIC 25155310: pokles v case None BTJD, delka ~3.0 h, sektor 13 ===
+
+--- ExoFOP ---
+  basic_info: {"tic_id": "25155310", "star_names": "TIC 25155310, 1SWASP J041329.75-691336.6, 2MASS J04132972-6913365, APASS 32010766, Gaia DR2 4666498154837086208, Gaia DR3 4666498154837086208, Gaia DR4 4666498154837086208, TOI-114, TYC 9153-00833-1, TYC 9153-833-1, UCAC4 104-003699, WASP-126, WISE J041329.86-691335.9", "confirmed_planets": "WASP-126 b", "k2_campaign": "", "tic_contamination_ratio": "0.026074"}
+  coordinates: {"ra": "63.374706049247003", "dec": "-69.226592640961599", "galactic_long": "282.3591", "galactic_lat": "-38.83345", "ecliptic_long": "332.99", "ecliptic_lat": "-79.72283", "pm_ra": "63.1342", "pm_ra_error": ".0446038", "pm_dec": "53.4329", "pm_dec_error": ".0391922"}
+  tois: [{"toi": "TOI 114.01", "ctoi": "TIC 25155310.01", "discovery": "TESS", "pri_m": "5", "pri_1a": "5", "pri_1b": "5", "pri_2": "5", "pri_3": "5", "pri_4": "5", "pri_5": "5", "editpri": "TOI 114.01", "esm": "54.4", "tsm": "163.4", "predicted_mass": "78.37", "predicted_rv": "33.5", "disp_tess": "KP", "disp_tfop": "KP", "editdisp": "TOI 114.01", "signal": "1", "source": "spoc-s01-s69-b0A-KP", "sector": "1,2,3,4,5,6,7,8,9,10,11,12,13,27,28,29,30,31,32,33,34,36,37,38,39,61,63,64,65,66,67,68,69", "notes"
+  ctois: []
+  planet_units: {"epoch": "BJD", "per": "days", "dep_m": "mmag", "dep_p": "ppm", "dur": "hrs", "inc": "deg", "imp": "", "rr": "", "ar": "", "rad": "R_Earth", "mass": "M_Earth", "ins": "Earth flux", "eqt": "K", "dens": "g/cm^3", "sma": "AU", "ecc": "", "arg": "", "time": "BJD", "vsa": "m/s", "snr": ""}
+  planet_parameters: [{"prov": "confirmed", "prov_title": "Confirmed Planets (Exoplanet Archive)", "prov_num": "1"}, {"name": "WASP-126 b", "candname": "", "discovery": "", "toi": "", "disp": "", "epoch": null, "epoch_e": null, "per": "3.28883", "per_e": "0.0000371", "dep_m": "", "dep_m_e": "", "dep_p": "", "dep_p_e": "", "dur": null, "dur_e": null, "inc": "89.51", "inc_e": "0.435", "imp": null, "imp_e": null, "rr": "0.078", "rr_e": null, "ar": "7.887", "ar_e": "0.0398", "rad": null, "rad_e": null, "mass": "90.3", "
+  stellar_units: {"teff": "K", "logg": "", "srad": "R_Sun", "logr": "", "sindex": "", "halpha": "", "vsini": "km/s", "rotper": "days", "met": "", "mass": "M_Sun", "dens": "g/cm^3", "lum": "L_Sun", "otime": "BJD", "rv": "m/s", "dist": "pc", "age": "Gyr", "snr": ""}
+  stellar_parameters: [{"prov": "tic", "prov_title": "TESS Input Catalog Stellar Parameters", "prov_num": "1"}, {"tel": "", "inst": "", "teff": "5675.54", "teff_e": "116.592", "logg": "4.25432", "logg_e": "0.0768179", "srad": "1.24175", "srad_e": "0.0610804", "logr": "", "logr_e": "", "sindex": "", "sindex_e": "", "halpha": "", "halpha_e": "", "vsini": "", "vsini_e": "", "rotper": "", "rotper_e": "", "met": "0.20683", "met_e": "0.0458093", "mass": "1.01", "mass_e": "0.123355", "dens": 0.743774, "dens_e": 0.15791, "lu
+  stellar_companions_units: {"sep": "arcsec", "pa": "E of N (deg)", "filt": "", "dmag": "", "odate": "UT"}
+  stellar_companions: []
+  magnitudes: [{"band": "TESS", "value": "10.6103", "value_e": "0.006", "mnotes": "TIC v8.2", "mdate": "2019-04-15", "muser": "TESS project", "mgroup": "", "mtag": "", "mtabname": "tmag"}, {"band": "B", "value": "11.829", "value_e": "0.161", "mnotes": "TIC v8.2", "mdate": "2019-04-15", "muser": "TESS project", "mgroup": "", "mtag": "", "mtabname": "bmag"}, {"band": "V", "value": "10.994", "value_e": "0.012", "mnotes": "TIC v8.2", "mdate": "2019-04-15", "muser": "TESS project", "mgroup": "", "mtag": "", "mtabn
+  imaging_units: {"itel": "", "iinst": "", "ifilt": "", "itype": "", "ipix": "arcsec", "ipsf": "arcsec", "icont": "", "idate": "UT"}
+  imaging: [{"iplname": "", "itoi": "", "itel": "Gemini (8 m)", "iinst": "Zorro", "ifilt": "562: 562 (54) nm", "itype": "Speckle", "ipix": "0.01", "ipsf": "0.02", "icont": "delta 4.44 mag @ 0.5\"", "idate": "2020-12-23", "inotes": " PI: Howell; contact: Steve Howell", "imuser": "furlan", "igroup": "tfopwg", "itag": "94217", "imobid": "5", "imid": "18743"}, {"iplname": "", "itoi": "", "itel": "Gemini (8 m)", "iinst": "Zorro", "ifilt": "832: 832 (40) nm", "itype": "Speckle", "ipix": "0.01", "ipsf": "0.02", "
+  spectroscopy_units: {"stel": "", "sinst": "", "ssres": "R", "swave": "", "ssnr1": "", "ssnr2": "", "sapp": "", "sdate": "UT"}
+  spectroscopy: [{"splname": "", "stoi": "TOI 114", "stel": "Euler1.2m (1.2 m)", "sinst": "CORALIE", "ssres": "60000", "swave": "3870 to 6890 Angstroms", "ssnr1": "22", "ssnr2": "5700 Angstroms", "sapp": "Yes", "sdate": "2013-10-27 ", "snotes": "31 RVs 2013-10-27 to 2015-11-12:  on going", "specuser": "dyregaardnielsen", "sgroup": "", "stag": "102900", "specobid": "1123", "spid": "19301"}]
+  time_series_units: {"tstel": "", "tscam": "", "tsfilt": "", "tspix": "arcsec", "tspsf": "arcsec", "tspar": "pixel", "tstcov": "", "tsmag": "", "tsdate": "UT", "tsdur": "m", "tsnum": "", "tstype": ""}
+  time_series: []
+  files: [{"ftype": "Light_Curve", "fname": "TOI114L-dc20180905-tess2018206190142-s0001-s0001-0000000025155310-00007_dvr.pdf", "fplname": "", "ftoi": "TOI 114", "fdesc": "Data Validation Full  Report", "fdate": "2018-09-05 16:14:28", "fuser": "ciardi", "fgroup": "", "ftag": "596", "fobid": "4", "fid": "1337", "fext": "pdf"}, {"ftype": "Light_Curve", "fname": "TOI114.01L-dc20180905-tess2018206190142-s0001-s0001-0000000025155310-01-00007_dvs.pdf", "fplname": "TIC 25155310.01", "ftoi": "TOI 114.01", "fdesc"
+ExoFOP chyba: float() argument must be a string or a real number, not 'NoneType'
+TIC: {'Tmag': '10.6103', 'Teff': '5675.54', 'rad': '1.24175', 'mass': '1.01', 'd': '216.526', 'contratio': '0.0260740723', 'lumclass': 'DWARF'}
+RA/Dec: 63.3739396231274 -69.226822697583
+
+--- Gaia: hvezdy do 120" ---
+   G=11.07  vzdalenost=  1.3"  rozdil=+0.00 mag  RUWE=0.75  -> aby zpusobila pokles, musela by zeslabnout o 1 %
+   G=14.69  vzdalenost= 29.9"  rozdil=+3.62 mag  RUWE=1.07  -> aby zpusobila pokles, musela by zeslabnout o 22 %
+   G=16.73  vzdalenost= 42.2"  rozdil=+5.67 mag  RUWE=1.05  -> aby zpusobila pokles, musela by zeslabnout o 142 %
+   G=18.23  vzdalenost= 56.2"  rozdil=+7.16 mag  RUWE=1.04  -> aby zpusobila pokles, musela by zeslabnout o 564 %
+   G=18.65  vzdalenost= 58.6"  rozdil=+7.58 mag  RUWE=1.05  -> aby zpusobila pokles, musela by zeslabnout o 829 %
+   G=16.40  vzdalenost= 84.4"  rozdil=+5.33 mag  RUWE=0.94  -> aby zpusobila pokles, musela by zeslabnout o 104 %
+   G=17.20  vzdalenost= 85.6"  rozdil=+6.14 mag  RUWE=1.00  -> aby zpusobila pokles, musela by zeslabnout o 220 %
+   G=18.51  vzdalenost= 90.9"  rozdil=+7.44 mag  RUWE=0.93  -> aby zpusobila pokles, musela by zeslabnout o 729 %
+   G=16.89  vzdalenost= 93.1"  rozdil=+5.83 mag  RUWE=1.04  -> aby zpusobila pokles, musela by zeslabnout o 165 %
+   G=18.80  vzdalenost= 95.1"  rozdil=+7.74 mag  RUWE=0.96  -> aby zpusobila pokles, musela by zeslabnout o 956 %
+   G=18.89  vzdalenost=108.3"  rozdil=+7.82 mag  RUWE=1.06  -> aby zpusobila pokles, musela by zeslabnout o 1035 %
+   G=17.42  vzdalenost=116.3"  rozdil=+6.36 mag  RUWE=0.95  -> aby zpusobila pokles, musela by zeslabnout o 269 %
+   G=17.59  vzdalenost=116.9"  rozdil=+6.53 mag  RUWE=1.03  -> aby zpusobila pokles, musela by zeslabnout o 314 %
+   G=16.90  vzdalenost=118.5"  rozdil=+5.84 mag  RUWE=1.05  -> aby zpusobila pokles, musela by zeslabnout o 166 %
+
+--- Pixely snimku (TESScut) ---
+Automaticky nalezeny prechod: perioda 7.1295 d, cas 1668.3007, delka 3.60 h, hloubka 10.260 %
+Snimku behem poklesu: 0, v okoli: 19
+Hvezda na pixelu x=6.86, y=6.93; nejjasnejsi pixel x=7, y=7
+TESScut chyba: ValueError All-NaN slice encountered
+
+--- Nezavisle zpracovani (TESS-SPOC) ---
+TESS-SPOC hloubka: nan +- 0.005 %  (bodu behem: 0)
+
+VERDIKT: kontrola neprobehla
+
+Hotovo.
