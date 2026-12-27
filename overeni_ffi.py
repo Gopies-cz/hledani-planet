@@ -1,7 +1,8 @@
 """
 Podrobne overeni osamoceneho poklesu z FFI dat.
 
-Pouziti: python overeni_ffi.py TIC CAS_BTJD DELKA_HODIN SEKTOR
+Pouziti: python overeni_ffi.py TIC CAS_BTJD DELKA_HODIN SEKTOR [OCEKAVANA_HLOUBKA_%]
+  CAS_BTJD = auto -> najde nejvyraznejsi pravidelny prechod v sektoru sam (kontrola na znamych planetach)
 Vystup: vysledky_ffi/overeni/TIC_<tic>.txt a .png
   1. co o hvezde vi ExoFOP (TOI, CTOI, poznamky)
   2. sousedni hvezdy z Gaia do 2 arcmin
@@ -22,9 +23,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 warnings.filterwarnings("ignore")
-tic, tc, delka_h, sektor = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4])
+tic, sektor = sys.argv[1], int(sys.argv[4])
+tc = None if sys.argv[2] == "auto" else float(sys.argv[2])
+delka_h = float(sys.argv[3])
+ocekavano = float(sys.argv[5]) if len(sys.argv) > 5 else None
+verdikt = dict(tic=tic, cas=tc, sektor=sektor, na_hvezde=False, verdikt="kontrola neprobehla")
 os.makedirs("vysledky_ffi/overeni", exist_ok=True)
-zaklad = f"vysledky_ffi/overeni/TIC_{tic}"
+zaklad = f"vysledky_ffi/overeni/TIC_{tic}_s{sektor}"
 vystup = open(zaklad + ".txt", "w", encoding="utf-8")
 
 
@@ -40,7 +45,6 @@ def stahni(url):
 
 
 pis(f"=== Overeni TIC {tic}: pokles v case {tc} BTJD, delka ~{delka_h} h, sektor {sektor} ===\n")
-d_in = delka_h / 24 / 2 * 0.8
 
 # 1) ExoFOP
 pis("--- ExoFOP ---")
@@ -93,9 +97,29 @@ try:
     fl = np.asarray(tpf.flux.value, float)
     ok = np.all(np.isfinite(fl.reshape(len(t), -1)), axis=1) & np.isfinite(t)
     t, fl = t[ok], fl[ok]
+    if tc is None:
+        # automaticky: najit pravidelny prechod v jasu nejjasnejsich pixelu kolem hvezdy
+        from astropy.timeseries import BoxLeastSquares
+        hp = tpf.wcs.world_to_pixel_values(ra, dec)
+        hx0, hy0 = int(round(float(hp[0]))), int(round(float(hp[1])))
+        kr = fl[:, hy0 - 1:hy0 + 2, hx0 - 1:hx0 + 2].sum(axis=(1, 2))
+        kr = kr / np.nanmedian(kr)
+        from wotan import flatten
+        kr = flatten(t, kr, method="biweight", window_length=1.0)
+        m = np.isfinite(kr)
+        v = BoxLeastSquares(t[m], kr[m]).autopower([0.06, 0.1, 0.15], minimum_period=1, maximum_period=10)
+        i = int(np.argmax(v.power))
+        P, t0 = float(v.period[i]), float(v.transit_time[i])
+        tc = t0 + P * np.round((np.median(t) - t0) / P)
+        delka_h = float(v.duration[i] * 24)
+        ocekavano = float(v.depth[i] * 100)
+        verdikt["cas"] = tc
+        pis(f"Automaticky nalezeny prechod: perioda {P:.4f} d, cas {tc:.4f}, delka {delka_h:.2f} h, "
+            f"hloubka {ocekavano:.3f} %")
     # odecet pozadi (median nejtmavsich pixelu v kazdem snimku)
     pozadi = np.nanpercentile(fl.reshape(len(t), -1), 20, axis=1)
     fl = fl - pozadi[:, None, None]
+    d_in = delka_h / 24 / 2 * 0.8
     behem = np.abs(t - tc) < d_in
     okoli = (np.abs(t - tc) > 3 * d_in) & (np.abs(t - tc) < 3 * d_in + 0.5)
     pis(f"Snimku behem poklesu: {behem.sum()}, v okoli: {okoli.sum()}")
@@ -118,6 +142,7 @@ try:
     if w.sum() > 0:
         tx, ty = (w * xx).sum() / w.sum(), (w * yy).sum() / w.sum()
         posun = np.hypot(tx - float(hvezda_px[0]), ty - float(hvezda_px[1])) * 21
+        verdikt["posun_arcsec"] = round(float(posun), 1)
         pis(f"Tezisko ubytku svetla: x={tx:.2f}, y={ty:.2f} -> posun od hvezdy {posun:.1f}\" "
             f"(1 pixel = 21\")")
     pis(f"Nejvyznamnejsi pixel v rozdilu: {np.unravel_index(np.nanargmax(vyznam), vyznam.shape)[::-1]} "
@@ -151,6 +176,7 @@ try:
     ax3.set_xlabel("hodiny")
     hl_ap = (1 - np.nanmedian(krivka[behem]) / np.nanmedian(krivka[okoli])) * 100
     pis(f"Hloubka ve vlastni aperture: {hl_ap:.2f} %")
+    verdikt.update(hloubka_apertura=round(float(hl_ap), 4))
     # jednotlive pixely kolem hvezdy
     ax4 = fig.add_subplot(2, 3, (4, 5))
     hx, hy = int(round(float(hvezda_px[0]))), int(round(float(hvezda_px[1])))
@@ -162,6 +188,8 @@ try:
             ax4.plot((t[okno_t] - tc) * 24 + (dx + 1) * 80, px[okno_t] / n - (dy + 1) * 0.05,
                      ".", ms=1)
             ax4.text((dx + 1) * 80 - 30, 1.01 - (dy + 1) * 0.05, f"{hl:.2f}%", fontsize=8)
+            if dx == 0 and dy == 0:
+                verdikt["hloubka_stred"] = round(float(hl), 4)
             pis(f"   pixel ({dx:+d},{dy:+d}): pokles {hl:.2f} %, podil svetla "
                 f"{n / norm * 100:.0f} % apertury")
     ax4.set_title("Pixely 3x3 kolem hvezdy (stred = hvezda), cislo = hloubka poklesu v pixelu")
@@ -192,6 +220,21 @@ try:
 except Exception as e:
     pis("TESS-SPOC chyba:", e)
 
+# --- strojovy verdikt ---
+ap, st_, ps = verdikt.get("hloubka_apertura"), verdikt.get("hloubka_stred"), verdikt.get("posun_arcsec")
+if ap is not None and st_ is not None:
+    duvody = []
+    if ocekavano and ap < 0.4 * ocekavano:
+        duvody.append(f"v aperture jen {ap:.2f} % misto {ocekavano:.2f} %")
+    if ap <= 0 or st_ < 0.6 * ap:
+        duvody.append(f"v pixelu s hvezdou pokles {st_:.2f} % vs. apertura {ap:.2f} % (svetlo ubyva jinde)")
+    if ps is not None and ps > 21:
+        duvody.append(f"teziste ubytku {ps:.0f}\" od hvezdy")
+    verdikt["na_hvezde"] = not duvody
+    verdikt["verdikt"] = "pokles je na hvezde" if not duvody else "; ".join(duvody)
+pis("\nVERDIKT:", verdikt["verdikt"])
+with open(zaklad + ".json", "w") as s_:
+    json.dump(verdikt, s_)
 fig.suptitle(f"Overeni TIC {tic}, pokles t={tc}")
 fig.tight_layout()
 fig.savefig(zaklad + ".png", dpi=90)

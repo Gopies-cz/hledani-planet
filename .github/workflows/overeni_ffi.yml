@@ -15,6 +15,9 @@ on:
       sektor:
         description: "Sektor TESS"
         required: true
+      hloubka:
+        description: "Ocekavana hloubka v % (nepovinne)"
+        default: ""
 
 permissions:
   contents: write
@@ -31,7 +34,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt scipy
       - name: Overeni
-        run: python overeni_ffi.py ${{ inputs.tic }} ${{ inputs.cas }} ${{ inputs.delka }} ${{ inputs.sektor }}
+        run: python overeni_ffi.py ${{ inputs.tic }} ${{ inputs.cas }} ${{ inputs.delka }} ${{ inputs.sektor }} ${{ inputs.hloubka }}
       - name: Ulozeni
         if: always()
         run: |
@@ -41,5 +44,5 @@ jobs:
           git fetch -q origin main && git reset -q --hard origin/main
           mkdir -p vysledky_ffi && cp -r /tmp/nove/overeni vysledky_ffi/ 2>/dev/null || true
           git add vysledky_ffi/overeni
-          git commit -m "Overeni TIC ${{ inputs.tic }}" || echo "nic"
+          git commit -m "Overeni TIC ${{ inputs.tic }} sektor ${{ inputs.sektor }}" || echo "nic"
           for i in 1 2 3 4 5; do git push && break; sleep 10; git pull --rebase -q || true; done
