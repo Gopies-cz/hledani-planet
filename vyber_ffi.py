@@ -17,8 +17,38 @@ import random
 import sys
 import urllib.request
 
+import datetime
+import glob
+import os
+
 pocet = int(sys.argv[1])
-ra, dec, polomer = (float(x) for x in sys.argv[2:5]) if len(sys.argv) >= 5 else (270.0, 66.56, 6.0)
+
+
+def oblasti():
+    """Pole kolem obou oblasti staleho pozorovani (severni a jizni ekliptikalni pol)."""
+    from astropy.coordinates import SkyCoord
+    import astropy.units as u
+    seznam = []
+    lmc = SkyCoord(80.9, -69.8, unit="deg")
+    for pol in (SkyCoord(270.0, 66.56, unit="deg"), SkyCoord(90.0, -66.56, unit="deg")):
+        seznam.append(pol)
+        for vzd, kroky in ((5.5, 6), (10.5, 12)):
+            for k in range(kroky):
+                c = pol.directional_offset_by(k * 360 / kroky * u.deg, vzd * u.deg)
+                if c.separation(lmc).deg > 7:
+                    seznam.append(c)
+    return [(round(float(c.ra.deg), 2), round(float(c.dec.deg), 2)) for c in seznam]
+
+
+if len(sys.argv) >= 5:
+    ra, dec, polomer = (float(x) for x in sys.argv[2:5])
+else:
+    # automaticky: kazdy den jina oblast
+    vse = oblasti()
+    den = datetime.date.today().toordinal()
+    ra, dec = vse[den % len(vse)]
+    polomer = 3.5
+    print(f"Automaticka oblast {den % len(vse) + 1}/{len(vse)}: RA {ra} Dec {dec}")
 
 
 def stahni(url):
@@ -37,6 +67,13 @@ for url, sloupec in [
     except Exception as e:
         print("Varovani, seznam se nestahl:", url, e)
 print(f"Hvezd s TOI/CTOI: {len(zname)}")
+hotove = {os.path.basename(f)[4:-5] for f in glob.glob("vysledky_ffi/json/TIC_*.json")}
+for f in glob.glob("hvezdy_ffi*.txt"):
+    for r in open(f, encoding="utf-8"):
+        r = r.split("#")[0].replace("TIC", "").strip()
+        if r:
+            hotove.add(r)
+print(f"Uz prohledanych hvezd (vynechame): {len(hotove)}")
 
 from astroquery.mast import Catalogs
 tab = Catalogs.query_criteria(catalog="Tic", coordinates=f"{ra} {dec}", radius=polomer,
@@ -51,7 +88,7 @@ for r in tab:
         if not (kont < 0.1):
             continue
         tic = str(r["ID"])
-        if tic in zname:
+        if tic in zname or tic in hotove:
             continue
         vhodne.append((tic, float(r["Tmag"]), float(r["Teff"]), float(r["rad"] or 0), kont))
     except Exception:

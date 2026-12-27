@@ -293,6 +293,7 @@ def zpracuj(tic, vlozit=False, rng=None, demo_data=None):
     for u in udalosti:
         u["problem"] = zkontroluj(u, t[ok], ploche[ok])
     vysledek = dict(tic=tic, autor=autor, sektoru=int(len(np.unique(s))),
+                    davka=os.environ.get("DAVKA", "rucne"),
                     dnu_dat=round(float(np.sum(np.minimum(np.diff(t), 0.05))), 1),
                     rozsah_dnu=round(float(t[-1] - t[0]), 1), udalosti=udalosti, chyba="")
     if umely is not None:
@@ -366,6 +367,7 @@ if __name__ == "__main__":
             r = dict(tic=tic, chyba=f"{type(e).__name__}: {e}"[:200])
         finally:
             signal.alarm(0)
+        r.setdefault("davka", os.environ.get("DAVKA", "rucne"))
         silne = [u for u in r.get("udalosti", []) if u["snr"] >= PRAH_KANDIDAT]
         print(f"  TIC {tic}: {r.get('sektoru','-')} sektoru, {len(silne)} silnych udalosti "
               f"{r.get('chyba','')} {'umely: SNR %.1f %s' % (r.get('umely_snr', 0), 'NALEZEN' if r.get('umely_nalezen') else 'nenalezen') if 'umely_cas' in r else ''} "

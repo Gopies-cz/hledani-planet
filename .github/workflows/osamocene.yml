@@ -1,6 +1,8 @@
 name: Osamocene prechody
 
 on:
+  schedule:
+    - cron: "23 0 * * *"      # kazdou noc v 1:23 naseho casu
   workflow_dispatch:
     inputs:
       pocet:
@@ -32,7 +34,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Vyber hvezd
         if: ${{ inputs.pocet != '0' }}
-        run: python vyber_ffi.py ${{ inputs.pocet }} ${{ inputs.oblast }}
+        run: python vyber_ffi.py ${{ inputs.pocet || '1000' }} ${{ inputs.oblast }}
       - run: cat hvezdy_ffi.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -58,7 +60,9 @@ jobs:
         with:
           name: seznam
       - name: Hledani
-        run: python hledac_ffi.py --seznam hvezdy_ffi.txt --dil ${{ matrix.dil }} --dilu 16 ${{ inputs.vlozit && '--vlozit' || '' }} --hloubka ${{ inputs.hloubka }}
+        env:
+          DAVKA: ${{ github.run_id }}
+        run: python hledac_ffi.py --seznam hvezdy_ffi.txt --dil ${{ matrix.dil }} --dilu 16 ${{ inputs.vlozit && '--vlozit' || '' }} --hloubka ${{ inputs.hloubka || '0.004' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -78,7 +82,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install numpy
+      - run: pip install -r requirements.txt scipy
       - uses: actions/download-artifact@v4
         with:
           name: seznam
@@ -94,6 +98,13 @@ jobs:
           mkdir -p vysledky_ffi/json
           for d in /tmp/dily/*; do cp -r $d/* vysledky_ffi/ 2>/dev/null || true; done
           python souhrn_ffi.py
+          # automaticka kontrola po pixelech u nejlepsich kandidatu (jen u ostreho behu)
+          if [ "$DEST" = "vysledky_ffi" ] && [ -s vysledky_ffi/k_overeni.txt ]; then
+            while read tic cas delka sektor hloubka; do
+              timeout 900 python overeni_ffi.py $tic $cas $delka $sektor $hloubka || echo "overeni $tic selhalo"
+            done < vysledky_ffi/k_overeni.txt
+            python souhrn_ffi.py > /dev/null
+          fi
           if [ "$DEST" != "vysledky_ffi" ]; then rm -rf $DEST && mv vysledky_ffi $DEST; fi
           echo "DEST=$DEST" >> $GITHUB_ENV
       - name: Ulozeni
@@ -105,4 +116,4 @@ jobs:
           rm -rf $DEST && cp -r /tmp/nove/* .
           git add $DEST hvezdy_ffi.txt
           git commit -m "Osamocene prechody: $DEST $(date -u +%Y-%m-%d_%H:%M)" || echo "nic"
-          git push
+          for i in 1 2 3 4 5; do git push && break; sleep 10; git pull --rebase -q || true; done
