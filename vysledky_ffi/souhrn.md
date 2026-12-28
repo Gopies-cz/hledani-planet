@@ -1,20 +1,21 @@
 # Souhrn hledani osamocenych prechodu
 
-- hvezd celkem: 1160, zpracovano: 929, davek: 2
+- hvezd celkem: 1160, zpracovano: 929, davek: 3
 - prumerne sektoru dat na hvezdu: 39.7
 - preskoceno (ma 2min data (prohledano NASA)): 230
 - preskoceno (TimeoutError): 1
 - silnych poklesu: 7134
 - NADEJNYCH (prosly i kontrolou pixelu): 2
-- kandidatu cekajicich na kontrolu pixelu: 1
-- vyrazeno kontrolou pixelu: 4
+- kandidatu cekajicich na kontrolu pixelu: 2
+- vyrazeno kontrolou pixelu: 3
 - periodickych (k overeni): 67
 
 | TIC | cas | hloubka % | delka h | SNR | davka | hodnoceni | pixely |
 |---|---|---|---|---|---|---|---|
 | 167601698 | 2183.44 | 0.056 | 13 | 9.6 | puvodni | NADEJNY - pokles je na hvezde | pokles je na hvezde |
-| 176958633 | 3730.04 | 1.565 | 13 | 8.4 | puvodni | NADEJNY - pokles je na hvezde | pokles je na hvezde |
-| 176958633 | 3743.24 | 1.466 | 13 | 7.9 | puvodni | KANDIDAT |  |
+| 176958633 | 3743.24 | 1.466 | 13 | 7.9 | puvodni | NADEJNY - pokles je na hvezde | pokles je na hvezde |
+| 150063995 | 1679.681 | 0.34 | 9 | 8.4 | puvodni | KANDIDAT (kontrola pixelu selhala - prohlednout rucne) | kontrola neprobehla |
+| 176958633 | 3730.04 | 1.565 | 13 | 8.4 | puvodni | KANDIDAT |  |
 | 167891564 | 3892.045 | 2.506 | 2 | 132.9 | puvodni | PERIODICKY: pravidelne poklesy (vetsinou dvojhvezda) - overit overeni_period.py |  |
 | 167891564 | 3687.656 | 2.922 | 2 | 109.1 | puvodni | PERIODICKY: pravidelne poklesy (vetsinou dvojhvezda) - overit overeni_period.py |  |
 | 167891564 | 3743.392 | 2.911 | 2 | 102.3 | puvodni | PERIODICKY: pravidelne poklesy (vetsinou dvojhvezda) - overit overeni_period.py |  |
@@ -71,4 +72,3 @@
 | 279323531 | 2133.635 | 0.458 | 4.5 | 23.3 | puvodni | PERIODICKY: pravidelne poklesy (vetsinou dvojhvezda) - overit overeni_period.py |  |
 | 279323531 | 2289.156 | 0.734 | 2 | 22.7 | puvodni | PERIODICKY: pravidelne poklesy (vetsinou dvojhvezda) - overit overeni_period.py |  |
 | 279323531 | 2285.059 | 0.712 | 2 | 22.0 | puvodni | PERIODICKY: pravidelne poklesy (vetsinou dvojhvezda) - overit overeni_period.py |  |
-| 167723140 | 1577.26 | 0.69 | 3 | 15.6 | puvodni | PERIODICKY: pravidelne poklesy (vetsinou dvojhvezda) - overit overeni_period.py |  |
