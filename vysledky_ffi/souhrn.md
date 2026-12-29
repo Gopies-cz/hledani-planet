@@ -13,9 +13,9 @@
 | TIC | cas | hloubka % | delka h | SNR | davka | hodnoceni | pixely |
 |---|---|---|---|---|---|---|---|
 | 167601698 | 2183.44 | 0.056 | 13 | 9.6 | puvodni | NADEJNY - pokles je na hvezde | pokles je na hvezde |
-| 176958633 | 3743.24 | 1.466 | 13 | 7.9 | puvodni | NADEJNY - pokles je na hvezde | pokles je na hvezde |
+| 176958633 | 3730.04 | 1.565 | 13 | 8.4 | puvodni | NADEJNY - pokles je na hvezde | pokles je na hvezde |
 | 150063995 | 1679.681 | 0.34 | 9 | 8.4 | puvodni | KANDIDAT (kontrola pixelu selhala - prohlednout rucne) | kontrola neprobehla |
-| 176958633 | 3730.04 | 1.565 | 13 | 8.4 | puvodni | KANDIDAT |  |
+| 176958633 | 3743.24 | 1.466 | 13 | 7.9 | puvodni | KANDIDAT |  |
 | 167891564 | 3892.045 | 2.506 | 2 | 132.9 | puvodni | PERIODICKY: pravidelne poklesy (vetsinou dvojhvezda) - overit overeni_period.py |  |
 | 167891564 | 3687.656 | 2.922 | 2 | 109.1 | puvodni | PERIODICKY: pravidelne poklesy (vetsinou dvojhvezda) - overit overeni_period.py |  |
 | 167891564 | 3743.392 | 2.911 | 2 | 102.3 | puvodni | PERIODICKY: pravidelne poklesy (vetsinou dvojhvezda) - overit overeni_period.py |  |
