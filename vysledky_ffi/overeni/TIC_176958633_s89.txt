@@ -1,4 +1,4 @@
-=== Overeni TIC 176958633: pokles v case 3730.04 BTJD, delka ~13.0 h, sektor 89 ===
+=== Overeni TIC 176958633: pokles v case 3743.24 BTJD, delka ~13.0 h, sektor 89 ===
 
 --- ExoFOP ---
   basic_info: {"tic_id": "176958633", "star_names": "TIC 176958633, 2MASS J06443826-6726083, APASS 32465991, Gaia DR2 5280181911227850368, Gaia DR3 5280181911227850368, UCAC4 113-013813, WISE J064438.23-672608.2", "confirmed_planets": "", "k2_campaign": "", "tic_contamination_ratio": "0.020765"}
@@ -52,18 +52,18 @@ RA/Dec: 101.159354273108 -67.4356531571771
 --- Pixely snimku (TESScut) ---
 Snimku behem poklesu: 187, v okoli: 432
 Hvezda na pixelu x=6.53, y=6.07; nejjasnejsi pixel x=2, y=5
-Tezisko ubytku svetla: x=6.60, y=6.03 -> posun od hvezdy 1.8" (1 pixel = 21")
-Nejvyznamnejsi pixel v rozdilu: (np.int64(7), np.int64(6)) vyznam 26.5 sigma
-Hloubka ve vlastni aperture: 2.75 %
-   pixel (-1,-1): pokles 2.56 %, podil svetla 15 % apertury
-   pixel (+0,-1): pokles 2.66 %, podil svetla 14 % apertury
-   pixel (+1,-1): pokles 3.26 %, podil svetla 4 % apertury
-   pixel (-1,+0): pokles 2.72 %, podil svetla 49 % apertury
-   pixel (+0,+0): pokles 2.50 %, podil svetla 50 % apertury
-   pixel (+1,+0): pokles 2.86 %, podil svetla 5 % apertury
-   pixel (-1,+1): pokles 3.21 %, podil svetla 12 % apertury
-   pixel (+0,+1): pokles 2.81 %, podil svetla 19 % apertury
-   pixel (+1,+1): pokles 3.52 %, podil svetla 2 % apertury
+Tezisko ubytku svetla: x=6.63, y=6.11 -> posun od hvezdy 2.4" (1 pixel = 21")
+Nejvyznamnejsi pixel v rozdilu: (np.int64(6), np.int64(6)) vyznam 36.8 sigma
+Hloubka ve vlastni aperture: 2.51 %
+   pixel (-1,-1): pokles 2.23 %, podil svetla 10 % apertury
+   pixel (+0,-1): pokles 2.78 %, podil svetla 10 % apertury
+   pixel (+1,-1): pokles 2.50 %, podil svetla 3 % apertury
+   pixel (-1,+0): pokles 2.37 %, podil svetla 38 % apertury
+   pixel (+0,+0): pokles 2.52 %, podil svetla 41 % apertury
+   pixel (+1,+0): pokles 2.88 %, podil svetla 4 % apertury
+   pixel (-1,+1): pokles 2.58 %, podil svetla 13 % apertury
+   pixel (+0,+1): pokles 2.76 %, podil svetla 20 % apertury
+   pixel (+1,+1): pokles 4.05 %, podil svetla 2 % apertury
 
 --- Nezavisle zpracovani (TESS-SPOC) ---
 TESS-SPOC pro tento sektor neexistuje
