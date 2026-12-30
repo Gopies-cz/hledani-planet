@@ -33,7 +33,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Vyber hvezd
-        if: ${{ inputs.pocet != '0' }}
+        if: ${{ github.event_name == 'schedule' || inputs.pocet != '0' }}
         run: python vyber_ffi.py ${{ inputs.pocet || '1000' }} ${{ inputs.oblast }}
       - run: cat hvezdy_ffi.txt
       - uses: actions/upload-artifact@v4
